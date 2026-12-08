@@ -2,13 +2,15 @@
   "name": "bobbigmac-blog",
   "version": "0.1.0",
   "private": true,
-  "description": "Static archive and new home for BobBigMac blog posts.",
+  "description": "Writing by Bob Davies. In previous centuries these would have just been letters to a newspaper.",
   "scripts": {
     "build": "node scripts/build.js",
-    "migrate": "node scripts/migrate-tumblr.js",
     "check": "npm run build"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "markdown-it": "14.3.3"
   }
 }
