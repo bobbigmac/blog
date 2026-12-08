@@ -21,7 +21,9 @@ The generated site is written to `dist/`. The published site has no runtime depe
 The build is deliberately split under `scripts/build/`:
 
 - `content.js` reads trusted first-party Markdown/HTML posts, standalone embeds and tag-set configuration.
-- `render-layout.js` renders the shared page shell.
+- `render-layout.js` renders the shared page shell and registers each rendered HTML page for metadata/image generation.
+- `metadata.js` owns canonical, OpenGraph, Twitter, article and JSON-LD metadata.
+- `og-images.js` renders the per-page 1200×630 content-aware OpenGraph JPEGs with `sharp`.
 - `render-article.js` renders full articles and compact post rows.
 - `render-streams.js` renders paginated ten-post streams, quick picks and search controls.
 - `render-posts.js` writes permalink pages and copies standalone interactive documents.
@@ -29,7 +31,7 @@ The build is deliberately split under `scripts/build/`:
 - `render-taxonomy.js` writes recurring-tag indexes and tag pages.
 - `render-data.js` writes `posts.json` and `tag-sets.json` for client-side search and future runtime behaviour.
 - `render-syndication.js` writes RSS, sitemap and robots files.
-- `validate.js` checks required content, local links, duplicate ids and output metrics.
+- `validate.js` checks required content, metadata singletons, OpenGraph image targets, JSON-LD syntax, local links, duplicate ids and output metrics.
 - `scripts/build.js` is only the orchestrator.
 
 

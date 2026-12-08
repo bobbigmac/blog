@@ -18,6 +18,9 @@ const { writePostData } = require('./build/render-data');
 const { writeFeed, writeSitemap, writeRobots } = require('./build/render-syndication');
 const { write404 } = require('./build/render-misc');
 const { assertValid } = require('./build/validate');
+const { resetRenderedPages, getRenderedPages } = require('./build/render-layout');
+const { writeOpenGraphImages } = require('./build/og-images');
+const { ogImageRoute } = require('./build/metadata');
 
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -25,7 +28,8 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function build() {
+async function build() {
+  resetRenderedPages();
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
 
@@ -40,7 +44,7 @@ function build() {
   const postRoutes = writePostPages(posts);
   const archiveRoutes = writeArchiveStreams(posts, tagSets, archivePageUrl);
   const filterResult = writeFilterStreams(posts, tagSets);
-  const tagResult = writeTags(posts);
+  const tagResult = writeTags(posts, tagSets);
 
   writePostData(posts, tagSets);
   writeFeed(posts);
@@ -53,6 +57,12 @@ function build() {
     ...postRoutes,
   ]);
 
+  const renderedPages = getRenderedPages();
+  const ogImages = await writeOpenGraphImages(
+    renderedPages,
+    (page) => path.join(DIST, ogImageRoute(page.route)),
+  );
+
   const validation = assertValid({ posts, tagSets });
   const filterSummary = [...filterResult.counts.entries()]
     .map(([slug, count]) => `${slug}:${count}`)
@@ -60,8 +70,11 @@ function build() {
 
   console.log(`Built ${posts.length} posts into dist/ for ${absolute()}`);
   console.log(`Routes: ${validation.metrics.htmlFiles} HTML pages; quick picks ${filterSummary}`);
-  console.log(`Assets: ${copiedAssets + copiedPostAssets} files; output ${formatBytes(validation.metrics.totalBytes)} across ${validation.metrics.files} files`);
+  console.log(`Assets: ${copiedAssets + copiedPostAssets} files; OpenGraph images: ${ogImages}; output ${formatBytes(validation.metrics.totalBytes)} across ${validation.metrics.files} files`);
   if (validation.warnings.length) console.log(`Validation warnings: ${validation.warnings.length}`);
 }
 
-build();
+build().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

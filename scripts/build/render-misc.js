@@ -13,6 +13,18 @@ function write404() {
     body,
     route: '404.html',
     pageClass: 'not-found-page',
+    noindex: true,
+    og: {
+      kind: 'stream',
+      kicker: '404',
+      title: 'That page is not here.',
+      summary: 'The link does not match a post, topic or stream on Bob’s blog.',
+      items: [
+        { title: 'Posts', meta: 'latest writing' },
+        { title: 'Recurring topics', meta: 'topic index' },
+      ],
+      footnote: 'Writing by Bob Davies',
+    },
   }));
 }
 

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { DIST, BASE_PATH, ROOT } = require('./config');
+const { DIST, BASE_PATH, ROOT, SITE_ORIGIN } = require('./config');
 const { normaliseTag } = require('./content');
 const { walkFiles, byteSize } = require('./files');
 
@@ -45,6 +45,36 @@ function validateDist() {
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const relativeFile = path.relative(DIST, file).replace(/\\/g, '/');
+
+    const singleMetadata = [
+      ['description', /<meta\s+name="description"/g],
+      ['canonical', /<link\s+rel="canonical"/g],
+      ['OpenGraph image', /<meta\s+property="og:image"/g],
+      ['OpenGraph image width', /<meta\s+property="og:image:width"\s+content="1200"/g],
+      ['OpenGraph image height', /<meta\s+property="og:image:height"\s+content="630"/g],
+      ['Twitter large card', /<meta\s+name="twitter:card"\s+content="summary_large_image"/g],
+      ['JSON-LD', /<script\s+type="application\/ld\+json">/g],
+    ];
+    for (const [label, pattern] of singleMetadata) {
+      const count = (html.match(pattern) || []).length;
+      if (count !== 1) errors.push(`${relativeFile} has ${count} ${label} metadata entries`);
+    }
+
+    const ogImage = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/);
+    if (ogImage) {
+      const localUrl = ogImage[1].startsWith(SITE_ORIGIN) ? ogImage[1].slice(SITE_ORIGIN.length) : ogImage[1];
+      const output = outputPathForUrl(localUrl);
+      if (!output || !fs.existsSync(output)) errors.push(`${relativeFile} references missing OpenGraph image ${ogImage[1]}`);
+    }
+
+    const jsonLd = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (jsonLd) {
+      try {
+        JSON.parse(jsonLd[1]);
+      } catch {
+        errors.push(`${relativeFile} has invalid JSON-LD`);
+      }
+    }
 
     const ids = new Map();
     for (const match of html.matchAll(/\sid=["']([^"']+)["']/gi)) {

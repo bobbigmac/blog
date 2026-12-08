@@ -39,7 +39,7 @@ function truncate(value, length = 220) {
   const text = String(value || '').replace(/\s+/g, ' ').trim();
   if (text.length <= length) return text;
   const cut = text.slice(0, length - 1);
-  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 80)).trim()}…`;
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 80)).trim().replace(/[\s,;:]+$/, '')}…`;
 }
 
 function slugify(value) {

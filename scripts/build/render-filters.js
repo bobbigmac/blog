@@ -19,7 +19,7 @@ function writeFilterStreams(posts, tagSets) {
       routeForPage: (page) => filterUrl(set, page),
       title: set.title,
       introTitle: set.title,
-      description: `Writing on ${set.title.toLowerCase()}.`,
+      description: `Writing about ${set.title}.`,
       pageClass: 'filter-page',
       activeSlug: set.slug,
     }));

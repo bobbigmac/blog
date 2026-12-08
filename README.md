@@ -9,6 +9,7 @@ It's my blog, don't get too excited.
 - Raw HTML blocks are allowed where the post needs precise media, reference or interactive markup.
 - Post images live in `assets/posts/`.
 - Curated quick-pick tag sets live in `content/tag-sets.json`.
+- The build writes complete page metadata plus per-page 1200×630 OpenGraph images under `dist/og/`.
 
 ## Humans need not apply
 

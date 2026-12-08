@@ -6,27 +6,55 @@ const {
 } = require('./config');
 const { href, absolute } = require('./paths');
 const { escapeHtml, escapeAttr } = require('./text');
+const { metadataTags } = require('./metadata');
 
-function layout({ title, description = SITE_DESCRIPTION, body, route = '', pageClass = '', type = 'website' }) {
-  const pageTitle = title === SITE_TITLE ? title : `${title} — ${SITE_TITLE}`;
-  const canonical = absolute(route);
+const renderedPages = [];
+
+function resetRenderedPages() {
+  renderedPages.length = 0;
+}
+
+function registerRenderedPage(page) {
+  renderedPages.push(page);
+}
+
+function getRenderedPages() {
+  return renderedPages.slice();
+}
+
+function layout({
+  title,
+  description = SITE_DESCRIPTION,
+  body,
+  route = '',
+  pageClass = '',
+  type = 'website',
+  article = null,
+  post = null,
+  og = {},
+  noindex = false,
+}) {
+  const pageTitle = title === SITE_TITLE || title.startsWith(`${SITE_TITLE},`) ? title : `${title} — ${SITE_TITLE}`;
+  const socialTitle = og.title && og.kind !== 'post' ? `${og.title} — ${SITE_TITLE}` : pageTitle;
+  registerRenderedPage({
+    title: pageTitle,
+    description,
+    route,
+    type,
+    article,
+    post,
+    og,
+  });
   return `<!doctype html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(pageTitle)}</title>
-  <meta name="description" content="${escapeAttr(description)}">
-  <link rel="canonical" href="${escapeAttr(canonical)}">
-  <meta property="og:site_name" content="${escapeAttr(SITE_TITLE)}">
-  <meta property="og:title" content="${escapeAttr(pageTitle)}">
-  <meta property="og:description" content="${escapeAttr(description)}">
-  <meta property="og:url" content="${escapeAttr(canonical)}">
-  <meta property="og:type" content="${escapeAttr(type)}">
+${metadataTags({ title: socialTitle, description, route, type, article, noindex })}
   <meta name="theme-color" content="#f7f7f4">
   <meta name="color-scheme" content="light">
   <meta name="posts-json" content="${escapeAttr(href('posts.json'))}">
-  <link rel="alternate" type="application/rss+xml" title="${escapeAttr(SITE_TITLE)}" href="${href('feed.xml')}">
   <link rel="stylesheet" href="${href('assets/style.css')}">
   <script defer src="${href('assets/app.js')}"></script>
 </head>
@@ -58,4 +86,9 @@ ${body}
 </html>`;
 }
 
-module.exports = { layout };
+module.exports = {
+  layout,
+  resetRenderedPages,
+  registerRenderedPage,
+  getRenderedPages,
+};

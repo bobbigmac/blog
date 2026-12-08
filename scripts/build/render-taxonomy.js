@@ -1,8 +1,9 @@
 const { href, tagUrl } = require('./paths');
-const { escapeHtml, slugify } = require('./text');
+const { escapeHtml, slugify, formatShortDate, truncate } = require('./text');
 const { layout } = require('./render-layout');
 const { compactPostHtml } = require('./render-article');
 const { writeFile } = require('./files');
+const { normaliseTag } = require('./content');
 
 function collectTags(posts) {
   const tags = new Map();
@@ -24,7 +25,25 @@ function markRecurringTags(posts, limit = 8) {
   }
 }
 
-function writeTags(posts) {
+function prominentTagsForCard(recurring, tagSets) {
+  const selected = [];
+  const byCount = (a, b) => b.posts.length - a.posts.length || a.tag.localeCompare(b.tag);
+  for (const set of tagSets || []) {
+    const wanted = new Set((set.tags || []).map(normaliseTag));
+    const candidate = recurring
+      .filter((entry) => wanted.has(normaliseTag(entry.tag)))
+      .sort(byCount)[0];
+    if (candidate && !selected.some((entry) => entry.slug === candidate.slug)) selected.push(candidate);
+    if (selected.length >= 4) return selected;
+  }
+  for (const entry of [...recurring].sort(byCount)) {
+    if (!selected.some((item) => item.slug === entry.slug)) selected.push(entry);
+    if (selected.length >= 4) break;
+  }
+  return selected;
+}
+
+function writeTags(posts, tagSets = []) {
   const entries = collectTags(posts);
   const recurring = entries.filter((entry) => entry.posts.length > 1);
   const routes = ['tags/'];
@@ -37,12 +56,26 @@ function writeTags(posts) {
       ${recurring.map((entry) => `<a class="tag-index-item" href="${href(`tags/${entry.slug}/`)}"><span>${escapeHtml(entry.tag)}</span><strong>${entry.posts.length}</strong></a>`).join('\n      ')}
     </section>`;
 
+  const tagIndexDescription = 'Recurring topics in writing on software, politics, media, design and digital culture.';
+  const prominentTags = prominentTagsForCard(recurring, tagSets);
   writeFile('tags/', layout({
     title: 'Tags',
-    description: 'Recurring topics in writing on software, politics, media, design and digital culture.',
+    description: tagIndexDescription,
     body,
     route: 'tags/',
     pageClass: 'tags-page',
+    og: {
+      kind: 'stream',
+      kicker: 'Topic index',
+      title: 'Recurring topics',
+      summary: tagIndexDescription,
+      count: recurring.length,
+      items: prominentTags.map((entry) => ({
+        title: entry.tag,
+        meta: `${entry.posts.length} posts`,
+      })),
+      footnote: `${recurring.length} recurring topics · Writing by Bob Davies`,
+    },
   }));
 
   for (const entry of recurring) {
@@ -52,12 +85,29 @@ function writeTags(posts) {
       <h1>${escapeHtml(entry.tag)}</h1>
     </section>
     <section class="compact-post-list wrap">${entry.posts.map(compactPostHtml).join('\n      ')}</section>`;
+    const sampleTitles = entry.posts.slice(0, 3).map((post) => `“${post.title}”`).join(', ');
+    const tagDescription = truncate(
+      `Writing tagged ${entry.tag}: ${sampleTitles}${entry.posts.length > 3 ? ', and more' : ''}.`,
+      240,
+    );
     writeFile(route, layout({
       title: entry.tag,
-      description: `Writing tagged ${entry.tag}.`,
+      description: tagDescription,
       body: tagBody,
       route,
       pageClass: 'tag-page',
+      og: {
+        kind: 'stream',
+        kicker: 'Recurring topic',
+        title: entry.tag,
+        summary: `${entry.posts.length} ${entry.posts.length === 1 ? 'post' : 'posts'} tagged ${entry.tag}.`,
+        count: entry.posts.length,
+        items: entry.posts.slice(0, 4).map((post) => ({
+          title: post.title,
+          meta: formatShortDate(post.date),
+        })),
+        footnote: `${entry.posts.length} posts on this topic · Writing by Bob Davies`,
+      },
     }));
     routes.push(route);
   }
