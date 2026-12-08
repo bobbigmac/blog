@@ -68,7 +68,7 @@ So many of my projects went together quickly, but then almost immediately stalle
 
 Most of those projects ultimately failed on the same few problems.
 
-<h2 data-number="01">The output is usually functional, but rarely usable</h2>
+<h3 data-number="01">The output is usually functional, but rarely usable</h3>
 
 The quality of LLM-generated everything is just *always* pretty poor.
 
@@ -76,7 +76,7 @@ It’s often - perhaps usually - *functional*, but it’s never actually usable 
 
 Worse, it tends to misunderstand you in a way that’s hard to parse if you’re reading casually. The shovelling-bullshit problem.
 
-<h2 data-number="02">Doing lots of work with it is SLOWWWWW, because you have to babysit it</h2>
+<h3 data-number="02">Doing lots of work with it is SLOWWWWW, because you have to babysit it</h3>
 
 Yes, it can fill out a load of boilerplate. Yes, it can work its way around some pretty deep technical issues.
 
@@ -84,7 +84,7 @@ But every time the context drifts from the core goal, it walks further and furth
 
 The platforms do a good job preventing *egregious* wrongness, but they’ve done very little to fix *casual* wrongness and rote outputs. I keep wondering if that’s a fundamental limitation of LLMs.
 
-<h2 data-number="03">Creative text is “sometimes lucky”, but mostly a thick soup</h2>
+<h3 data-number="03">Creative text is “sometimes lucky”, but mostly a thick soup</h3>
 
 LLMs generating creative text can sometimes get lucky.
 
@@ -96,8 +96,7 @@ So the day-to-day *feel* of working with AI becomes a bit like a co-worker who a
 
 And that’s before you hit the fun failure mode where the codebase gets entirely overhauled twice because it got distracted and you didn’t catch it in the review tools.
 
-<h2 data-number="04">Bigger context helps, but “AI as the primary worker” still doesn’t fit how software works
-</h2>
+<h3 data-number="04">Bigger context helps, but “AI as the primary worker” still doesn’t fit how software works</h3>
 
 Model context sizes have grown a lot since this became part of my core dev process, and it has slightly improved. (GPT5.2 is *pretty good* atm.)
 

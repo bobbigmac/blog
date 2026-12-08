@@ -23,9 +23,9 @@ tags:
     English councils pay private landlords millions in incentives to house homeless families</a>
 </p>
 
-<figure class="media-wide">
+<figure class="media-landscape">
   <img srcset="../../assets/posts/this-barely-researched-news-story-landed-on-the/01-640.webp 640w, ../../assets/posts/this-barely-researched-news-story-landed-on-the/01.png 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 640px"
        width="1280"
        height="385"
        decoding="async"

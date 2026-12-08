@@ -44,8 +44,7 @@ Clearing watch history resets *some* things, but not all. If you keep playlists,
 
 You’ll notice this on other platforms too, nobody really has infrastructure that is good enough to avoid broken links in their data stores, especially because minor changes to how systems work day to day create small holes that data tends to get lost through.
 
-<h2 data-number="04">Categories Come <i>After</i>
-</h2>
+<h2 data-number="04">Categories Come <i>After</i></h2>
 
 YouTube builds a pool based on co-watches, *then* adds a label based on similarity *between* videos—not similarity to you.
 

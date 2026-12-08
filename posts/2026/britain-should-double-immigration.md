@@ -35,7 +35,7 @@ If we doubled immigration, their contributions to the economy would cover the co
 
 <figure class="media-square">
   <img srcset="../../assets/posts/britain-should-double-immigration/02-640.webp 640w, ../../assets/posts/britain-should-double-immigration/02.jpg 1024w"
-       sizes="(max-width: 720px) calc(100vw - 28px), 590px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 500px"
        width="1024"
        height="1024"
        decoding="async"

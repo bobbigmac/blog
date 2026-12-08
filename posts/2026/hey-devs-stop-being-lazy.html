@@ -9,153 +9,12 @@ tags:
   - programming culture
   - open source
 excerpt: "A long-form interactive argument about programming after code became cheap: deduplication, edge cases, generated code, ownership, and why users are not generic."
-format: standalone
 readingMinutes: 12
 ---
 
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#e7e7df" name="theme-color"/>
-<meta content="Programming after code became cheap: thinking time, generated software, ownership, economics and users." name="description"/>
-<title>Hey Devs... You Can Stop Being Lazy Now</title>
-<style>:root{
-  color-scheme:light;
-  --paper:#f7f8f6;
-  --ink:#152026;
-  --muted:#59666d;
-  --rule:#cbd2d3;
-  --rule-dark:#89969b;
-  --accent:#075f6c;
-  --accent-wash:#e2efec;
-  --support:#176346;
-  --qualify:#8a5a08;
-  --challenge:#b12e32;
-  --serif:'Literata','Iowan Old Style','Palatino Linotype',Georgia,serif;
-  --sans:'DM Sans',Arial,Helvetica,sans-serif;
-  --mono:'DM Mono','SFMono-Regular',Consolas,monospace;
-  --measure:760px;
-  --outer:1280px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:28px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.76;-webkit-font-smoothing:antialiased}
-::selection{background:#dce5ff;color:#10234f}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--accent)}
-button{font:inherit}
-.masthead{width:min(var(--outer),calc(100% - 72px));margin:0 auto;padding:19px 0 15px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:18px;color:var(--muted);font:500 10px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}
-.publication{color:var(--ink)}
-.edition{font-size:9px;letter-spacing:.11em}
-.layout{width:min(var(--outer),calc(100% - 72px));margin:0 auto;display:grid;grid-template-columns:190px minmax(0,var(--measure));column-gap:86px;align-items:start}
-.hero{grid-column:2;padding:76px 0 50px}
-.overline{margin:0 0 24px;color:var(--accent);font:500 11px/1.4 var(--mono);letter-spacing:.035em}
-h1{margin:0;max-width:900px;font-family:var(--serif);font-size:clamp(3.2rem,6.2vw,5.8rem);font-weight:600;line-height:.98;letter-spacing:-.065em}
-.title-preface{display:block;font-size:.53em;font-weight:500;letter-spacing:-.045em;line-height:1.05;margin-bottom:8px}
-.title-main{display:block}
-h1 em{font-weight:400;color:var(--accent);font-style:italic}
-.title-last{display:block;margin:.015em 0 0 .22em;font-size:1.2em;line-height:.92}
-.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:34px}
-.reading-key{margin:0;max-width:470px;color:var(--muted);font:500 13px/1.55 var(--sans)}
-.hero-index{margin:0;color:var(--muted);text-align:right;font:500 9px/1.65 var(--mono);letter-spacing:.08em}
-.side{grid-column:1;grid-row:2;position:sticky;top:30px;padding-top:44px;color:var(--muted);font-family:var(--sans)}
-.side-heading{margin:0 0 18px;color:var(--ink);font:700 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.side nav{display:flex;flex-direction:column;gap:3px}
-.side nav a{display:grid;grid-template-columns:26px 1fr;gap:9px;padding:4px 0;text-decoration:none;color:var(--muted);font:500 12px/1.3 var(--sans)}
-.side nav a span{color:var(--accent);font:500 10px/1.5 var(--mono)}
-.side nav a b{font-weight:500}
-.side nav a:hover,.side nav a:focus-visible{color:var(--ink)}
-.side nav a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
-.side-hint{max-width:150px;margin:20px 0 0;color:#7b8589;font:11px/1.5 var(--serif);font-style:italic}
-.article{grid-column:2;padding:33px 0 110px;min-width:0}
-.article>section{margin:0 0 64px;padding-top:0}
-.article>section:first-child{padding-top:0}
-.article h2{display:flex;align-items:baseline;gap:17px;margin:0 0 24px;font:700 clamp(1.85rem,3.1vw,2.45rem)/1.08 var(--sans);letter-spacing:-.055em}
-.article h2::before{content:attr(data-number);flex:0 0 auto;color:var(--accent);font:500 11px/1.2 var(--mono);letter-spacing:0;transform:translateY(-.2em)}
-.passage{margin:0 0 27px}
-.article p{max-width:69ch;margin:0 0 23px;font:400 18px/1.78 var(--serif);letter-spacing:-.012em}
-.article p.opening-line{max-width:34em;font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.53;letter-spacing:-.025em}
-.article p:last-child{margin-bottom:0}
-.claim-link{display:inline;appearance:none;border:0;border-radius:0;padding:0;margin:0;background:transparent;color:inherit;text-align:inherit;font:inherit;line-height:inherit;cursor:pointer;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-skip-ink:auto;transition:color .12s ease,background-color .12s ease}
-.claim-link:hover,.claim-link[aria-expanded="true"]{color:var(--accent);text-decoration-style:solid;background:linear-gradient(to top,var(--accent-wash) 0 34%,transparent 34%)}
-.claim-link:focus-visible,.nested-trigger:focus-visible,a:focus-visible,.note-close:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:1px}
-.question-trigger,.nested-trigger{display:inline;appearance:none;border:0;border-radius:0;padding:0;margin:0;background:transparent;color:var(--accent);font:inherit;line-height:inherit;text-align:inherit;cursor:pointer;text-decoration-line:underline;text-decoration-style:dashed;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:4px}
-.question-trigger:hover,.question-trigger[aria-expanded="true"],.nested-trigger:hover,.nested-trigger[aria-expanded="true"]{color:var(--accent);background:var(--accent-wash)}
-.question-tail{color:var(--muted);font-style:italic}
-.notes-slot{display:block}
-.claim-panel{display:block;max-width:100%;margin:1.2em 0 1.7em;padding:0 1.9rem 0 0;border:0;background:transparent;position:relative}
-.claim-panel[hidden],.claim-panel:empty{display:none}
-.note-inner{display:block}
-.note-heading{display:flex;align-items:baseline;gap:14px;margin:0 0 .68em;padding:0}
-.claim-title{display:flex;align-items:baseline;gap:13px;min-width:0;flex:1}
-.claim-number{float:left;margin:.22em .7em 0 0;color:var(--accent);font:600 12px/1.45 var(--mono);letter-spacing:.025em}
-.note-heading h3{margin:0;max-width:640px;font:600 clamp(1.22rem,2vw,1.52rem)/1.24 var(--serif);letter-spacing:-.025em}
-.note-close{position:absolute;top:.05em;right:0;width:1.65em;height:1.65em;appearance:none;padding:0;border:0;background:transparent;color:var(--muted);cursor:pointer;font:400 20px/1.5 var(--sans);white-space:nowrap}
-.note-close:hover{color:var(--accent)}
-.note-columns{display:block}
-.argument h4,.sources h4{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.argument p{max-width:68ch;margin:0 0 .9em;font:400 16px/1.68 var(--serif);letter-spacing:-.005em}
-.argument p:last-child{margin-bottom:0}
-.argument code{padding:1px 4px;background:#e7ebee;color:#20313a;font: .9em var(--mono)}
-.sources{margin-top:1.05em;padding:0}
-.sources ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.48em}
-.source-item{display:block;min-width:0;margin:0;padding:0 0 0 1.05em;border:0;background:transparent;text-indent:-1.05em}
-.source-heading{display:contents}
-.source-status{font:700 11px/1.4 var(--mono);white-space:nowrap}
-.source-status.supports{color:var(--support)}
-.source-status.qualifies{color:var(--qualify)}
-.source-status.challenges{color:var(--challenge)}
-.source-status.context,.source-status.unknown{color:var(--muted)}
-.source-link{font-size:12.5px;line-height:1.42;overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:3px}
-.source-link.study{font-family:var(--serif);font-weight:600;text-decoration-style:dotted}
-.source-link.law{font-family:var(--serif);font-style:italic;text-decoration-style:double}
-.source-link.standard{font-family:var(--sans);font-weight:700;text-decoration-style:solid}
-.source-link.discussion{font-family:var(--serif);font-weight:500;text-decoration-style:dashed}
-.source-link.report{font-family:var(--sans);font-weight:600;text-decoration-style:wavy}
-.source-link.implementation{font-family:var(--mono);font-size:11px;font-weight:500;text-decoration-style:solid}
-.source-item[data-status="supports"] .source-link{color:var(--support)}
-.source-item[data-status="qualifies"] .source-link{color:var(--qualify)}
-.source-item[data-status="challenges"] .source-link{color:var(--challenge)}
-.source-note{display:inline;margin:0;color:#5b6864;font:12px/1.45 var(--sans);overflow-wrap:anywhere}.source-note::before{content:" — ";color:#7a8580}
-.thread-inner{margin:0;padding:0}
-.thread-topline{margin:0 0 8px;color:var(--muted);font:500 9px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.thread-title{max-width:65ch;margin:0 0 .75em;color:var(--ink);font:600 clamp(1.22rem,2vw,1.48rem)/1.24 var(--serif);letter-spacing:-.025em}.thread-title .claim-number{float:none;margin:0 .65em 0 0}
-.thread-context{max-width:68ch;margin:0 0 .8em;color:#47545b;font:400 14px/1.62 var(--serif)}.thread-question{max-width:68ch;margin:.85em 0 .7em;color:#33423f;font:400 15.5px/1.6 var(--serif)}.thread-example{margin:.2em 0 0;font:12px/1.45 var(--sans)}
-.thread-source{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;margin:12px 0 0;padding:9px 0 0;border-top:1px dotted var(--rule)}
-.thread-reply{margin:.8em 0 0;padding:0}
-.thread-prompt{margin:0 0 8px;color:var(--muted);font:500 9px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.nested-thread{margin:.95em 0 0;padding:0;border:0}
-.nested-thread>.nested-trigger{margin-bottom:8px}
-.nested-panel{margin:.55em 0 1em;padding:0 1.9rem 0 0;border:0}
-.endmark{margin-top:60px;color:var(--muted);font:11px/1.55 var(--sans)}
-footer{grid-column:2;padding:17px 0 45px;color:var(--muted);font:11px/1.55 var(--sans)}
-.templates{display:none}
-@media(max-width:1000px){.layout{grid-template-columns:145px minmax(0,1fr);column-gap:46px}.hero{grid-column:2}.article{grid-column:2}.side{grid-column:1;grid-row:2;padding-top:35px}.hero{padding-top:58px}}
-@media(max-width:720px){body{font-size:17px}.masthead,.layout{width:calc(100% - 36px)}.masthead{padding:15px 0 12px}.edition{font-size:8px}.layout{display:block}.hero{padding:52px 0 30px}.overline{margin-bottom:18px;font-size:10px}h1{font-size:clamp(2.85rem,10.8vw,4.5rem);line-height:.99}.title-preface{font-size:.5em;margin-bottom:7px}.title-last{font-size:1.12em;margin-left:.16em}.hero-bottom{margin-top:24px;display:block}.reading-key{font-size:12px;max-width:38em}.hero-index{display:none}.side{position:static;padding:14px 0 8px}.side-heading{margin-bottom:8px}.side nav{display:flex;flex-flow:row wrap;gap:5px 16px}.side nav a{display:flex;gap:5px;padding:3px 0;font-size:11px}.side nav a span{font-size:9px}.side-hint{display:none}.article{padding-top:22px}.article>section{margin-bottom:44px}.article h2{font-size:1.85rem;gap:12px;margin-bottom:19px}.article h2::before{font-size:10px}.article p{font-size:17px;line-height:1.72}.article p.opening-line{font-size:1.34rem;line-height:1.55}.claim-panel{margin:1em 0 1.4em;padding-right:1.7rem}.note-heading{gap:10px}.claim-title{gap:9px}.claim-number{font-size:10px}.note-heading h3{font-size:1.22rem}.note-close{font-size:18px}.argument p{font-size:15px;line-height:1.64}.source-link{font-size:12px}.source-note{font-size:11px;line-height:1.42}.thread-question{font-size:14.5px}.thread-title{font-size:1.2rem}.thread-context{font-size:13px}.thread-reply{margin-left:0}.nested-thread{margin-left:0}.nested-panel{margin-left:0;padding-right:1.7rem}.endmark{margin-top:38px}footer{padding-bottom:30px}}
-@media(max-width:390px){.masthead,.layout{width:calc(100% - 28px)}.edition{max-width:125px;text-align:right}.claim-panel{margin-left:0}.note-heading h3{font-size:1.16rem}.claim-title{gap:7px}.article p{font-size:16px}.article p.opening-line{font-size:1.24rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-@media print{body{background:#fff;color:#000}.masthead,.side,.note-close,.reading-key{display:none!important}.layout{display:block;width:100%}.hero{padding:0 0 24px}.article{padding:20px 0}.claim-panel[hidden]{display:none!important}.claim-panel{break-inside:avoid}.templates{display:none!important}a{color:#000;text-decoration:underline}footer{display:none}}
-</style>
-<script id="claim-metadata" type="application/json">[{"id": "1.1", "key": "c01", "topic": "Coding time IS thinking time.", "parent": "claim:old-laziness", "depth": 2}, {"id": "1.2", "key": "c02", "topic": "Better models can distinguish the value of existing code.", "parent": "1.3", "depth": 2}, {"id": "1.3", "key": "c03", "topic": "AI-generated codebases cannot be rescued.", "parent": "claim:llm-limitations", "depth": 1}, {"id": "1.4", "key": "c04", "topic": "Assume EVERY programmer and agent is Pedro.", "parent": "1.3", "depth": 2}, {"id": "1.5", "key": "c05", "topic": "Code review should get thinner, not fatter.", "parent": "claim:lazy-management", "depth": 1}, {"id": "1.6", "key": "c06", "topic": "Generated tests are NOT evidence.", "parent": "3.1", "depth": 2}, {"id": "1.7", "key": "c07", "topic": "Edge-case engineering needs deliberate human direction.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.1", "key": "c08", "topic": "DRY is a judgement, not an always/never rule.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.2", "key": "c09", "topic": "Normalise as much as you have to, as little as you can get away with.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.3", "key": "c10", "topic": "Data models and interfaces are expensive architectural decisions.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.4", "key": "c11", "topic": "Own as little code as you have to — according to the consequences.", "parent": "1.5", "depth": 2}, {"id": "3.1", "key": "c12", "topic": "Source-available is practically as reusable as open source.", "parent": "claim:source-portability", "depth": 1}, {"id": "3.2", "key": "c13", "topic": "Algorithms and ideas are not the same as protected expression.", "parent": "3.1", "depth": 2}, {"id": "3.3", "key": "c14", "topic": "Don't push AI-generated changes into somebody else’s project.", "parent": "3.1", "depth": 2}, {"id": "4.1", "key": "c15", "topic": "Local models mean freedom and control.", "parent": "claim:local-models", "depth": 1}, {"id": "4.2", "key": "c16", "topic": "The mass-market AI proposition is mostly marketing.", "parent": "claim:data-centre-overcapacity", "depth": 2}, {"id": "5.1", "key": "c17", "topic": "Design for the non-normal user.", "parent": "claim:non-generic-user", "depth": 2}, {"id": "5.2", "key": "c18", "topic": "Frankenstein can be beautiful: build for customisation.", "parent": "5.1", "depth": 3}, {"id": "5.3", "key": "c19", "topic": "You should already know what frustrates your users.", "parent": "5.1", "depth": 3}, {"id": "5.4", "key": "c20", "topic": "Find the version of a feature that travels.", "parent": "5.1", "depth": 3}]</script><script id="thread-metadata" type="application/json">[{"key": "t-market", "type": "discussion", "parent": "claim:data-centre-overcapacity", "question": "Does widespread AI adoption mean ordinary people have found productive uses for it?", "children": ["4.2"]}, {"key": "t-audience", "type": "discussion", "parent": "claim:non-generic-user", "question": "Does designing for the non-normal user mean saying yes to every feature request?", "children": ["5.1"]}, {"key": "t-custom", "type": "discussion", "parent": "5.1", "question": "Does customer-specific customisation inevitably become a Frankenstein’s monster?", "children": ["5.2"]}, {"key": "t-measure", "type": "discussion", "parent": "5.1", "question": "Should product teams have to ask users what frustrates them?", "children": ["5.3"]}, {"key": "t-economics", "type": "discussion", "parent": "5.1", "question": "What if an individual customer’s feature request is uneconomical?", "children": ["5.4"]}]</script>
-<meta content="light" name="color-scheme"/></head>
-<body>
-<div class="layout">
-<header class="hero">
-<p class="overline">Programming after code became cheap</p>
-<h1><span class="title-preface">Hey Devs...</span><span class="title-main">You Can Stop Being</span><em class="title-last">Lazy Now</em></h1>
-</header>
-<aside class="side">
-<nav aria-label="Article sections">
-<a href="#old-rules"><span>01</span><b>The old rules</b></a>
-<a href="#llm-work"><span>02</span><b>LLMs and laziness</b></a>
-<a href="#code-and-copyright"><span>03</span><b>Source and ownership</b></a>
-<a href="#economics"><span>04</span><b>The economics</b></a>
-<a href="#users"><span>05</span><b>The user</b></a>
-</nav>
-</aside>
-<article class="article">
+<div class="lazy-essay">
+<script id="claim-metadata" type="application/json">[{"id": "1.1", "key": "c01", "topic": "Coding time IS thinking time.", "parent": "claim:old-laziness", "depth": 2}, {"id": "1.2", "key": "c02", "topic": "Better models can distinguish the value of existing code.", "parent": "1.3", "depth": 2}, {"id": "1.3", "key": "c03", "topic": "AI-generated codebases cannot be rescued.", "parent": "claim:llm-limitations", "depth": 1}, {"id": "1.4", "key": "c04", "topic": "Assume EVERY programmer and agent is Pedro.", "parent": "1.3", "depth": 2}, {"id": "1.5", "key": "c05", "topic": "Code review should get thinner, not fatter.", "parent": "claim:lazy-management", "depth": 1}, {"id": "1.6", "key": "c06", "topic": "Generated tests are NOT evidence.", "parent": "3.1", "depth": 2}, {"id": "1.7", "key": "c07", "topic": "Edge-case engineering needs deliberate human direction.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.1", "key": "c08", "topic": "DRY is a judgement, not an always/never rule.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.2", "key": "c09", "topic": "Normalise as much as you have to, as little as you can get away with.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.3", "key": "c10", "topic": "Data models and interfaces are expensive architectural decisions.", "parent": "claim:old-principles", "depth": 1}, {"id": "2.4", "key": "c11", "topic": "Own as little code as you have to — according to the consequences.", "parent": "1.5", "depth": 2}, {"id": "3.1", "key": "c12", "topic": "Source-available is practically as reusable as open source.", "parent": "claim:source-portability", "depth": 1}, {"id": "3.2", "key": "c13", "topic": "Algorithms and ideas are not the same as protected expression.", "parent": "3.1", "depth": 2}, {"id": "3.3", "key": "c14", "topic": "Don't push AI-generated changes into somebody else’s project.", "parent": "3.1", "depth": 2}, {"id": "4.1", "key": "c15", "topic": "Local models mean freedom and control.", "parent": "claim:local-models", "depth": 1}, {"id": "4.2", "key": "c16", "topic": "The mass-market AI proposition is mostly marketing.", "parent": "claim:data-centre-overcapacity", "depth": 2}, {"id": "5.1", "key": "c17", "topic": "Design for the non-normal user.", "parent": "claim:non-generic-user", "depth": 2}, {"id": "5.2", "key": "c18", "topic": "Frankenstein can be beautiful: build for customisation.", "parent": "5.1", "depth": 3}, {"id": "5.3", "key": "c19", "topic": "You should already know what frustrates your users.", "parent": "5.1", "depth": 3}, {"id": "5.4", "key": "c20", "topic": "Find the version of a feature that travels.", "parent": "5.1", "depth": 3}]</script>
+<div class="article-sections">
 <section data-section="01" id="old-rules"><h2 data-number="01">The old rules</h2>
 <div class="passage">
 <p class="opening-line">It used to be good to be a <button aria-controls="panel-c01" aria-expanded="false" class="claim-link" data-claim="c01" id="trigger-c01" type="button">lazy programmer</button>. We had good principles of software engineering, like <button aria-controls="panel-c08" aria-expanded="false" class="claim-link" data-claim="c08" id="trigger-c08" type="button">deduplication</button>, avoiding or deferring <button aria-controls="panel-c07" aria-expanded="false" class="claim-link" data-claim="c07" id="trigger-c07" type="button">edge cases</button>, <button aria-controls="panel-c09" aria-expanded="false" class="claim-link" data-claim="c09" id="trigger-c09" type="button">normalisation</button> and <button aria-controls="panel-c10" aria-expanded="false" class="claim-link" data-claim="c10" id="trigger-c10" type="button">lowest-common-denominator design</button>, which encouraged building something that does one thing well.</p>
@@ -201,7 +60,6 @@ footer{grid-column:2;padding:17px 0 45px;color:var(--muted);font:11px/1.55 var(-
 <div class="notes-slot"><section aria-labelledby="trigger-t-audience" class="claim-panel" data-panel="t-audience" hidden="" id="panel-t-audience"></section></div>
 </div>
 </section>
-</article>
 </div>
 <div aria-hidden="true" class="templates"><template id="template-c01">
 <div class="note-inner" data-point="1.1">
@@ -373,13 +231,32 @@ footer{grid-column:2;padding:17px 0 45px;color:var(--muted);font:11px/1.55 var(-
     const trigger=scope.querySelector(`[data-claim="${key}"]`);
     panel.hidden=true; panel.replaceChildren(); trigger?.setAttribute('aria-expanded','false');
   }
+  function sourceWord(count) { return `${count} source${count===1?'':'s'}`; }
+  function setSources(toggle, open) {
+    const sources=toggle.nextElementSibling;
+    if(!sources?.matches('.sources')) return;
+    const count=sources.querySelectorAll('.source-item').length;
+    sources.hidden=!open;
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=sourceWord(count);
+  }
+  function prepareSources(panel) {
+    for(const sources of panel.querySelectorAll('.sources')){
+      if(!sources.querySelector('.source-item')) continue;
+      const toggle=document.createElement('button');
+      toggle.type='button'; toggle.className='sources-toggle';
+      sources.before(toggle); setSources(toggle,false);
+    }
+  }
   function openPanel(trigger) {
     const key=trigger.dataset.claim, panel=panelFor(trigger,key), template=templates.get(key);
     if(!panel||!template) return;
-    panel.replaceChildren(template.content.cloneNode(true)); panel.hidden=false;
+    panel.replaceChildren(template.content.cloneNode(true)); prepareSources(panel); panel.hidden=false;
     trigger.setAttribute('aria-expanded','true');
   }
   document.addEventListener('click',event=>{
+    const sourceToggle=event.target.closest('.sources-toggle');
+    if(sourceToggle){setSources(sourceToggle,sourceToggle.getAttribute('aria-expanded')!=='true');return;}
     const close=event.target.closest('.note-close');
     if(close){const panel=close.closest('[data-panel]');if(panel){const key=panel.dataset.panel;closePanel(panel);const scope=panel.parentElement.closest('.claim-panel')||panel.closest('.passage')||document;scope.querySelector(`[data-claim="${key}"]`)?.focus();}return;}
     const trigger=event.target.closest('[data-claim]');if(!trigger)return;
@@ -399,5 +276,4 @@ footer{grid-column:2;padding:17px 0 45px;color:var(--muted);font:11px/1.55 var(-
     window.setTimeout(()=>hashTrigger.scrollIntoView({block:'center'}),0);
   }
 })();</script>
-</body>
-</html>
+</div>

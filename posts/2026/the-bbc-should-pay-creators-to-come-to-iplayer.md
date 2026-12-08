@@ -51,9 +51,9 @@ Live polls are an obvious starting point, with lots of immediate uses. But the b
 
 AI makes moderation MUCH cheaper in many cases. It could be a sensible way to adopt AI gently, focusing on things it can actually/provably do, in ways that support both the business and the audience.
 
-<figure class="media-wide">
+<figure class="media-landscape">
   <img srcset="../../assets/posts/the-bbc-should-pay-creators-to-come-to-iplayer/01-640.webp 640w, ../../assets/posts/the-bbc-should-pay-creators-to-come-to-iplayer/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 640px"
        width="1280"
        height="720"
        decoding="async"

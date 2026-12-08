@@ -90,7 +90,7 @@ And yes: I can write it on a bus if it helps.
 
 <figure class="media-landscape">
   <img srcset="../../assets/posts/brexit-not-immigrants-costs-the-nhs-300-million/02-640.webp 640w, ../../assets/posts/brexit-not-immigrants-costs-the-nhs-300-million/02.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 640px"
        width="1280"
        height="853"
        decoding="async"

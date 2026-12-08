@@ -48,7 +48,7 @@ My prediction? In three years’ time, we’ll get a tiny column in *Private Eye
 
 <figure class="media-square">
   <img srcset="../../assets/posts/big-pharmas-1bn-exit-and-the-guardians-failure/01-640.webp 640w, ../../assets/posts/big-pharmas-1bn-exit-and-the-guardians-failure/01.jpg 1000w"
-       sizes="(max-width: 720px) calc(100vw - 28px), 590px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 500px"
        width="1000"
        height="950"
        decoding="async"

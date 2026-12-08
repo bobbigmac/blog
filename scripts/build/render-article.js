@@ -14,10 +14,6 @@ function articleHtml(post, { detail = false } = {}) {
     `<span class="essay-meta-item">${post.readingMinutes} min read</span>`,
   ];
 
-  if (post.format === 'standalone') {
-    meta.push(`<span class="essay-meta-item"><a href="${permalink}">Interactive version</a></span>`);
-  }
-
   return `<article class="essay${detail ? ' essay-detail' : ''}" data-post-slug="${escapeAttr(post.slug)}">
   <header class="essay-header">
     <p class="essay-meta">${meta.join('<span class="essay-meta-separator" aria-hidden="true">·</span>')}</p>

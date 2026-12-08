@@ -32,9 +32,9 @@ Once I built a dungeon to keep captured goblins, deep in the basement, but I end
 
 That worked fine until I failed to notice one of my citizens was a were-beast, so when I locked the whole fortress away during a siege, I didn’t realise the were-beast found their moment… The walls and floors were soaked in blood, like that scene from 28 Weeks Later, completely wiping out my fortress.
 
-<figure class="media-wide">
+<figure class="media-landscape">
   <img srcset="../../assets/posts/the-real-horror-of-dwarf-fortress/01-640.webp 640w, ../../assets/posts/the-real-horror-of-dwarf-fortress/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 640px"
        width="1280"
        height="720"
        decoding="async"

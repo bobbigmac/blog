@@ -12,7 +12,7 @@ function validatePosts(posts, tagSets) {
     if (!post.title) errors.push(`Post ${post.slug || '(missing slug)'} has no title`);
     if (!post.date || Number.isNaN(new Date(post.date).getTime())) errors.push(`Post ${post.slug} has an invalid date`);
     if (!post.body) errors.push(`Post ${post.slug} has no embeddable body`);
-    if (!post.text && post.format !== 'standalone') warnings.push(`Post ${post.slug} has no plain text`);
+    if (!post.text) warnings.push(`Post ${post.slug} has no plain text`);
   }
 
   const knownTags = new Set(posts.flatMap((post) => post.tags.map(normaliseTag)));

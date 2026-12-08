@@ -19,7 +19,6 @@ function writePostData(posts, tagSets) {
       tags: post.tags,
       excerpt: post.excerpt,
       readingMinutes: post.readingMinutes,
-      format: post.format,
       text: post.text,
       articleHtml: streamArticleHtml(post),
     })),

@@ -19,9 +19,9 @@ The *New Statesman* ran an [‘exclusive’ interview with Andy Burnham](https:/
 
 That doesn’t mean Burnham’s ideas are empty. Strip away the waffle, and there is substance — housing, utilities, light-touch but aware on electoral reform demands, Brexit, the basics of life that set the stage for everything else. As puff pieces go, this one suffers mainly from a mountain of waffle, so here’s what Burnham said throughout…
 
-<figure class="media-landscape">
+<figure class="media-wide">
   <img srcset="../../assets/posts/radical-blueprint-or-mostly-vibes/01-640.webp 640w, ../../assets/posts/radical-blueprint-or-mostly-vibes/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
+       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
        width="1280"
        height="976"
        decoding="async"

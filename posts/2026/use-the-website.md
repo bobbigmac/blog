@@ -85,9 +85,9 @@ That’s not much of an explanation for why this anti-politics has such appeal n
 
 People are angry about different things, and there is no poll question for whether being told to download an app has gradually made you more receptive to Nigel Farage. But my pet theory is anger about immigration is really anger about change simpler than politics or culture, and especially about being forced through systems that no longer feel made for human beings.
 
-<figure class="media-landscape">
+<figure class="media-wide">
   <img srcset="../../assets/posts/use-the-website/02-640.webp 640w, ../../assets/posts/use-the-website/02.png 1220w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
+       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
        width="1220"
        height="764"
        decoding="async"

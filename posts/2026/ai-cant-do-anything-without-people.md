@@ -24,9 +24,9 @@ The technologists and the IT folks just don’t want to have to be the ones payi
 
 It almost can.
 
-<figure class="media-wide">
+<figure class="media-landscape">
   <img srcset="../../assets/posts/ai-cant-do-anything-without-people/01-640.webp 640w, ../../assets/posts/ai-cant-do-anything-without-people/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 640px"
        width="1280"
        height="753"
        decoding="async"

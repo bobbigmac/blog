@@ -31,7 +31,7 @@ This year’s offender:
 
 <figure class="media-square">
   <img srcset="../../assets/posts/illiterate-doesnt-mean-stupid-stupid/01-640.webp 640w, ../../assets/posts/illiterate-doesnt-mean-stupid-stupid/01.png 1192w"
-       sizes="(max-width: 720px) calc(100vw - 28px), 590px"
+       sizes="(max-width: 720px) calc(100vw - 28px), 500px"
        width="1192"
        height="1052"
        decoding="async"

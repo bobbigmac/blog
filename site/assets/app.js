@@ -128,6 +128,7 @@
     const staticPagination = document.querySelector('[data-static-pagination]');
     const initialNodes = [...stream.children].filter((node) => node !== noResults);
     const nodeCache = new Map();
+    const pendingScriptNodes = new Set();
     const perPage = 10;
 
     for (const node of initialNodes) {
@@ -162,7 +163,7 @@
       const template = document.createElement('template');
       template.innerHTML = post.articleHtml.trim();
       const node = template.content.firstElementChild;
-      activateScripts(node);
+      pendingScriptNodes.add(node);
       enhanceExpanders(node);
       nodeCache.set(post.slug, node);
       return node;
@@ -170,6 +171,89 @@
 
     function escapeRegExp(value) {
       return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightScopes(root) {
+      const scopes = [root];
+      for (const template of root.querySelectorAll('template')) scopes.push(template.content);
+      return scopes;
+    }
+
+    function clearHighlights(root) {
+      for (const scope of highlightScopes(root)) {
+        for (const mark of scope.querySelectorAll('mark[data-search-hit]')) {
+          mark.replaceWith(document.createTextNode(mark.textContent));
+        }
+        scope.normalize();
+      }
+    }
+
+    function clearAllHighlights() {
+      for (const node of nodeCache.values()) clearHighlights(node);
+    }
+
+    function findTerm(haystack, term, offset) {
+      if (term.length > 3) return haystack.indexOf(term, offset);
+      let index = haystack.indexOf(term, offset);
+      while (index !== -1) {
+        const end = index + term.length;
+        const before = index === 0 || /[^a-z0-9]/.test(haystack[index - 1]);
+        const after = end === haystack.length || /[^a-z0-9]/.test(haystack[end]);
+        if (before && after) return index;
+        index = haystack.indexOf(term, index + 1);
+      }
+      return -1;
+    }
+
+    function nextMatch(haystack, terms, offset) {
+      let best = null;
+      for (const term of terms) {
+        const index = findTerm(haystack, term, offset);
+        if (index === -1) continue;
+        if (!best || index < best.index || (index === best.index && term.length > best.length)) {
+          best = { index, length: term.length };
+        }
+      }
+      return best;
+    }
+
+    function highlightTextNode(node, terms) {
+      const text = node.nodeValue;
+      const haystack = text.toLowerCase();
+      let match = nextMatch(haystack, terms, 0);
+      if (!match) return;
+
+      const fragment = document.createDocumentFragment();
+      let position = 0;
+      while (match) {
+        if (match.index > position) fragment.append(text.slice(position, match.index));
+        const mark = document.createElement('mark');
+        mark.dataset.searchHit = 'true';
+        mark.textContent = text.slice(match.index, match.index + match.length);
+        fragment.append(mark);
+        position = match.index + match.length;
+        match = nextMatch(haystack, terms, position);
+      }
+      if (position < text.length) fragment.append(text.slice(position));
+      node.replaceWith(fragment);
+    }
+
+    function highlightMatches(root, terms) {
+      clearHighlights(root);
+      if (!terms.length) return;
+      const blocked = 'script,style,noscript,iframe,object,svg,input,textarea,select';
+      for (const scope of highlightScopes(root)) {
+        const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement?.closest(blocked)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+        for (const node of textNodes) highlightTextNode(node, terms);
+      }
     }
 
     function includesTerm(haystack, term) {
@@ -197,6 +281,7 @@
     function restoreStatic() {
       if (status) status.textContent = '';
       if (noResults) noResults.hidden = true;
+      clearAllHighlights();
       stream.replaceChildren(...initialNodes, ...(noResults ? [noResults] : []));
       if (staticPagination) staticPagination.hidden = false;
       searchPagination.hidden = true;
@@ -267,7 +352,7 @@
       }
       if (current !== token) return;
 
-      const terms = query.split(/\s+/).filter(Boolean);
+      const terms = [...new Set(query.split(/\s+/).filter(Boolean))];
       const matches = posts
         .map((post) => ({ post, score: scorePost(post, terms) }))
         .filter((entry) => entry.score >= 0)
@@ -280,7 +365,14 @@
       const nodes = visible.map(postNode);
 
       if (noResults) noResults.hidden = matches.length !== 0;
+      clearAllHighlights();
       stream.replaceChildren(...nodes, ...(noResults ? [noResults] : []));
+      for (const node of nodes) {
+        if (!pendingScriptNodes.has(node)) continue;
+        pendingScriptNodes.delete(node);
+        activateScripts(node);
+      }
+      for (const node of nodes) highlightMatches(node, terms);
       if (staticPagination) staticPagination.hidden = true;
       renderPager(matches.length, pageCount);
 

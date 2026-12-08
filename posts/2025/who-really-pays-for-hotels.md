@@ -67,9 +67,9 @@ All of us. The **Home Office** still spends **billions** centrally on hotels and
 
 Immigration isn’t the root of all our problems though, it’s barely even visible in the budget.
 
-<figure class="media-landscape">
+<figure class="media-wide">
   <img srcset="../../assets/posts/who-really-pays-for-hotels/01-640.webp 640w, ../../assets/posts/who-really-pays-for-hotels/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
+       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
        width="1280"
        height="800"
        decoding="async"

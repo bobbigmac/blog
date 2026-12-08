@@ -3,11 +3,12 @@
 - Build with `npm run build`; output is `dist/`. Do not run a dev server.
 - Never commit here; the user handles git commits.
 - `scripts/build.js` is the orchestrator. Real build behaviour belongs in focused modules under `scripts/build/`.
-- Posts live in year folders under `posts/YYYY/`. Ordinary posts are Markdown with frontmatter; raw HTML is allowed for precise media/reference/interactive markup. Full standalone interactive posts may be `.html` documents with frontmatter.
+- Posts live in year folders under `posts/YYYY/`. A post is either Markdown with frontmatter or an HTML fragment with frontmatter. There is no standalone/interactive post type: the same post body is rendered at the permalink and in streams.
 - Post bodies are trusted first-party content, not user-generated content. Do not add sanitisation, sandboxing, plugin isolation or CMS-style abstraction. Bob can intentionally put HTML, scripts, styles, custom elements and interactive machinery in posts.
-- Interactive posts should have one source of truth but may have a lighter embedded representation in streams while the full interactive version remains at the permalink. Keep this simple and author-controlled.
+- HTML posts are hoisted into place as authored. Do not rewrite their controls into permalink links or create a reduced stream representation. Authors scope any post-specific CSS/JS appropriately because the same markup can appear inside any page container.
 - Homepage and quick-pick streams are build-time SSR, paginated ten posts per page, and remain readable without JavaScript. `posts.json` is machine-readable runtime data for search and later client-side behaviour.
-- Client-side rendering should reuse keyed post nodes and swap atomically; do not progressively reorder or relayout the stream.
+- Client-side rendering should reuse keyed post nodes and swap atomically; do not progressively reorder or relayout the stream. Search highlighting is reversible DOM decoration around those cached nodes; it must not alter scripts, and it must include `<template>` contents so matches remain marked when interactive panel content is cloned.
+- Figure classes are content-aware rather than purely aspect-based: reserve `media-wide` for dense data, wide evidence or text that needs the breakout width; use `media-landscape` for ordinary screenshots/photos, `media-square` for compact square material and `media-portrait` for portrait material. Keep each image's `sizes` attribute consistent with its class.
 - Tags used by only one post are not part of the public recurring-topic index.
 
 ## Build
@@ -20,13 +21,13 @@ The generated site is written to `dist/`. The published site has no runtime depe
 
 The build is deliberately split under `scripts/build/`:
 
-- `content.js` reads trusted first-party Markdown/HTML posts, standalone embeds and tag-set configuration.
+- `content.js` reads trusted first-party Markdown/HTML posts and tag-set configuration.
 - `render-layout.js` renders the shared page shell and registers each rendered HTML page for metadata/image generation.
 - `metadata.js` owns canonical, OpenGraph, Twitter, article and JSON-LD metadata.
 - `og-images.js` renders the 1200×630 content-aware OpenGraph JPEGs with `sharp`. Post cards are static content artefacts at `assets/posts/<slug>/og.jpg`: the build generates only missing cards and reuses existing files so custom per-post cards can be committed. Use `npm run build -- --refresh-og` (or `OG_REFRESH=1`) after changing the default card design. A post can use a custom file with `ogImage: filename.jpg` frontmatter; custom files are never overwritten. Dynamic stream/tag/page cards are still generated into `dist/og/` each build.
 - `render-article.js` renders full articles and compact post rows.
 - `render-streams.js` renders paginated ten-post streams, quick picks and search controls.
-- `render-posts.js` writes permalink pages and copies standalone interactive documents.
+- `render-posts.js` writes permalink pages.
 - `render-filters.js` writes curated tag-set streams.
 - `render-taxonomy.js` writes recurring-tag indexes and tag pages.
 - `render-data.js` writes `posts.json` and `tag-sets.json` for client-side search and future runtime behaviour.
