@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.devin/
+docs/sessions/
+.DS_Store
