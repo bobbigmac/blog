@@ -19,15 +19,23 @@ The *New Statesman* ran an [‘exclusive’ interview with Andy Burnham](https:/
 
 That doesn’t mean Burnham’s ideas are empty. Strip away the waffle, and there is substance — housing, utilities, light-touch but aware on electoral reform demands, Brexit, the basics of life that set the stage for everything else. As puff pieces go, this one suffers mainly from a mountain of waffle, so here’s what Burnham said throughout…
 
-<figure class="media-square">
+<figure class="media-landscape">
   <img srcset="../../assets/posts/radical-blueprint-or-mostly-vibes/01-640.webp 640w, ../../assets/posts/radical-blueprint-or-mostly-vibes/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), 590px"
+       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
        width="1280"
        height="976"
        decoding="async"
        loading="lazy"
-       alt="A dense annotated transcript page linking fragments about Manchester identity, public services, Westminster, housing, Brexit and political culture."
+       aria-describedby="radical-blueprint-or-mostly-vibes-01-longdesc"
+       alt="Dense quote sheet pairing bold topic labels with Andy Burnham remarks about Manchester, identity, housing, public services, Brexit and Labour politics."
        src="../../assets/posts/radical-blueprint-or-mostly-vibes/01.jpg">
+  <figcaption>
+    <p>A compact editorial compilation of remarks grouped under topic labels; it is not a full verbatim transcript.</p>
+    <details class="image-description" id="radical-blueprint-or-mostly-vibes-01-longdesc">
+      <summary>Image details</summary>
+      <p>This is a dense editorial compilation, not a conventional chart or a cleanly typeset transcript. Bold phrases act as topic labels, followed immediately by quotation fragments. The subjects range from personal details and regional identity to Westminster, public control, housing and living costs, utilities, asylum placement, Brexit, financial markets, Labour Party management and the scale of political change. Several lines refer explicitly to Manchester and Stockport. The text fills almost the entire image, so the topic labels and quotations are difficult to scan at reduced size.</p>
+    </details>
+  </figcaption>
 </figure>
 
 What comes across here is less a programme, more a set of vibes. Moderated socialism, framed as common sense. Call it radical against today’s backdrop, but in reality it’s more like a return to basics — and arguably that’s no bad thing.

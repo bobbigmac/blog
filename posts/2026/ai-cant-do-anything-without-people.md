@@ -24,14 +24,14 @@ The technologists and the IT folks just don’t want to have to be the ones payi
 
 It almost can.
 
-<figure class="media-landscape">
+<figure class="media-wide">
   <img srcset="../../assets/posts/ai-cant-do-anything-without-people/01-640.webp 640w, ../../assets/posts/ai-cant-do-anything-without-people/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
+       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
        width="1280"
        height="753"
        decoding="async"
        loading="lazy"
-       alt="Title card reading “AI can’t do ANYTHING (without People)” beside a small robot silhouette, with the subtitle “This shitty tagline was written by AI until I improved it.”"
+       alt="Title card saying “AI can’t do ANYTHING (without People)” beside a small robot overlooking a city at sunset, with a joke about the author improving AI-written copy."
        src="../../assets/posts/ai-cant-do-anything-without-people/01.jpg">
 </figure>
 

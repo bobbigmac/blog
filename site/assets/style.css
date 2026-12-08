@@ -345,6 +345,14 @@ button, input { font: inherit; }
   font-size: 0.82rem;
   line-height: 1.5;
 }
+.post-content figcaption p { margin: 0; }
+.post-content .image-description { margin-top: 6px; }
+.post-content .image-description summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+.post-content .image-description p { margin-top: 6px; }
 .post-content div:has(> figure) { margin: 0; }
 @media (min-width: 721px) {
   .post-content figure.media-wide {

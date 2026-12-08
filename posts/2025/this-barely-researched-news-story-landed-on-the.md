@@ -30,8 +30,16 @@ tags:
        height="385"
        decoding="async"
        loading="lazy"
-       alt="Screenshot of an r/manchester post saying Manchester paid private landlords £3.35m in incentives to rent to homeless families, the most of any council."
+       aria-describedby="this-barely-researched-news-story-landed-on-the-01-longdesc"
+       alt="Reddit r/manchester post headline: “Manchester paid private landlords £3.35m in incentives to rent to homeless families, the most of any council.”"
        src="../../assets/posts/this-barely-researched-news-story-landed-on-the/01.png">
+  <figcaption>
+    <p>Screenshot of the Reddit post sharing the homelessness-incentives story; the linked article itself is not shown.</p>
+    <details class="image-description" id="this-barely-researched-news-story-landed-on-the-01-longdesc">
+      <summary>Image details</summary>
+      <p>The image is a cropped Reddit interface, not the linked news article itself. The r/manchester community name, account name KyoshiKorra and “17 hr. ago” timestamp appear above the large headline. A rounded preview image begins underneath, but the screenshot ends before the image or the linked article can be seen in full.</p>
+    </details>
+  </figcaption>
 </figure>
 
 Stories like this with no sense of scale always leave me wondering what they *really* mean, beyond being clickbait, so I looked into it…

@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const {
+  ROOT,
   DIST,
   SITE_ASSETS,
   POST_ASSETS,
@@ -19,8 +20,8 @@ const { writeFeed, writeSitemap, writeRobots } = require('./build/render-syndica
 const { write404 } = require('./build/render-misc');
 const { assertValid } = require('./build/validate');
 const { resetRenderedPages, getRenderedPages } = require('./build/render-layout');
-const { writeOpenGraphImages } = require('./build/og-images');
-const { ogImageRoute } = require('./build/metadata');
+const { writeOpenGraphImage, writeOpenGraphImages } = require('./build/og-images');
+const { ogImageRoute, postOgImageRoute } = require('./build/metadata');
 
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -28,13 +29,34 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+async function ensurePostOpenGraphImages(pages, { refresh = false } = {}) {
+  let generated = 0;
+  let reused = 0;
+
+  for (const page of pages) {
+    const post = page.post || {};
+    if (!post.slug) continue;
+    const imageRoute = page.imageRoute || postOgImageRoute(post);
+    const file = path.join(ROOT, imageRoute);
+    const custom = Boolean(post.ogImage);
+
+    if (fs.existsSync(file) && (custom || !refresh)) {
+      reused += 1;
+      continue;
+    }
+
+    await writeOpenGraphImage(page, file);
+    generated += 1;
+  }
+
+  return { generated, reused };
+}
+
 async function build() {
   resetRenderedPages();
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
 
-  const copiedAssets = copyDir(SITE_ASSETS, path.join(DIST, 'assets'));
-  const copiedPostAssets = copyDir(POST_ASSETS, path.join(DIST, 'assets', 'posts'));
   writeRaw('.nojekyll', '');
 
   const posts = readPosts();
@@ -58,8 +80,15 @@ async function build() {
   ]);
 
   const renderedPages = getRenderedPages();
-  const ogImages = await writeOpenGraphImages(
-    renderedPages,
+  const postPages = renderedPages.filter((page) => page.og?.kind === 'post');
+  const dynamicPages = renderedPages.filter((page) => page.og?.kind !== 'post');
+  const refreshPostCards = process.env.OG_REFRESH === '1' || process.argv.includes('--refresh-og');
+  const postOg = await ensurePostOpenGraphImages(postPages, { refresh: refreshPostCards });
+
+  const copiedAssets = copyDir(SITE_ASSETS, path.join(DIST, 'assets'));
+  const copiedPostAssets = copyDir(POST_ASSETS, path.join(DIST, 'assets', 'posts'));
+  const dynamicOgImages = await writeOpenGraphImages(
+    dynamicPages,
     (page) => path.join(DIST, ogImageRoute(page.route)),
   );
 
@@ -70,7 +99,7 @@ async function build() {
 
   console.log(`Built ${posts.length} posts into dist/ for ${absolute()}`);
   console.log(`Routes: ${validation.metrics.htmlFiles} HTML pages; quick picks ${filterSummary}`);
-  console.log(`Assets: ${copiedAssets + copiedPostAssets} files; OpenGraph images: ${ogImages}; output ${formatBytes(validation.metrics.totalBytes)} across ${validation.metrics.files} files`);
+  console.log(`Assets: ${copiedAssets + copiedPostAssets} files; OpenGraph: ${postOg.generated} post cards generated, ${postOg.reused} reused, ${dynamicOgImages} dynamic; output ${formatBytes(validation.metrics.totalBytes)} across ${validation.metrics.files} files`);
   if (validation.warnings.length) console.log(`Validation warnings: ${validation.warnings.length}`);
 }
 

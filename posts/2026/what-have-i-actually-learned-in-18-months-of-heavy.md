@@ -45,8 +45,15 @@ tags:
        height="338"
        decoding="async"
        loading="lazy"
-       alt="GitHub contribution graph showing 3,048 contributions in 2025, with especially dense activity from late summer through November."
+       aria-describedby="what-have-i-actually-learned-in-18-months-of-heavy-01-longdesc"
+       alt="GitHub contribution heatmap showing 3,048 contributions in 2025, with daily activity squares from January to December and 2025 selected."
        src="../../assets/posts/what-have-i-actually-learned-in-18-months-of-heavy/01.png">
+  <figcaption>
+    <details class="image-description" id="what-have-i-actually-learned-in-18-months-of-heavy-01-longdesc">
+      <summary>Image details</summary>
+      <p>The calendar-style heatmap shows a year of daily activity as a grid of small squares. Pale grey squares indicate little or no recorded activity, while increasingly dark greens indicate more contributions. Activity appears throughout the year, with denser clusters in spring and again around September to November. The right-hand year selector highlights 2025; 2026, 2024, 2023 and 2022 are also visible.</p>
+    </details>
+  </figcaption>
 </figure>
 
 I’ve used it to write **lots** of code, some fiction, some technical books, and this blog. I’ve also been testing the limits with smut and other fringe content. I’ve generated a load of pictures across various projects, had it help process large data and subjective info (turning complex content into readable reports), written and voiced audiobooks, and used it as part of various toolchains to make videos through automation tools like ffmpeg - because gen AI video just isn’t really “there” yet.

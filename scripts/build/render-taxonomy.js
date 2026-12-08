@@ -34,11 +34,11 @@ function prominentTagsForCard(recurring, tagSets) {
       .filter((entry) => wanted.has(normaliseTag(entry.tag)))
       .sort(byCount)[0];
     if (candidate && !selected.some((entry) => entry.slug === candidate.slug)) selected.push(candidate);
-    if (selected.length >= 4) return selected;
+    if (selected.length >= 5) return selected;
   }
   for (const entry of [...recurring].sort(byCount)) {
     if (!selected.some((item) => item.slug === entry.slug)) selected.push(entry);
-    if (selected.length >= 4) break;
+    if (selected.length >= 5) break;
   }
   return selected;
 }
@@ -102,7 +102,7 @@ function writeTags(posts, tagSets = []) {
         title: entry.tag,
         summary: `${entry.posts.length} ${entry.posts.length === 1 ? 'post' : 'posts'} tagged ${entry.tag}.`,
         count: entry.posts.length,
-        items: entry.posts.slice(0, 4).map((post) => ({
+        items: entry.posts.slice(0, 5).map((post) => ({
           title: post.title,
           meta: formatShortDate(post.date),
         })),

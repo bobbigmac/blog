@@ -1,9 +1,9 @@
 const path = require('path');
 const { SITE_SHORT_TITLE } = require('./config');
 const { href, postUrl } = require('./paths');
-const { escapeHtml, stripTags, truncate } = require('./text');
+const { escapeHtml, stripTags, proseText, truncate } = require('./text');
 const { layout, registerRenderedPage } = require('./render-layout');
-const { metadataTags } = require('./metadata');
+const { metadataTags, postOgImageRoute } = require('./metadata');
 const { articleHtml } = require('./render-article');
 const { writeFile, writeRaw } = require('./files');
 
@@ -27,7 +27,7 @@ function articleMetadata(post) {
 
 function cardSummary(post) {
   if (post.format === 'standalone') return post.excerpt;
-  const text = String(post.text || '').replace(/\s+/g, ' ').trim();
+  const text = proseText(post.body || '');
   if (!text) return post.excerpt;
   if (text.length <= 460) return text;
   const cut = text.slice(0, 460);
@@ -42,7 +42,6 @@ function postOg(post) {
     summary: cardSummary(post),
     tags: post.visibleTags && post.visibleTags.length ? post.visibleTags : post.tags,
     kicker: post.format === 'standalone' ? 'Interactive essay' : '',
-    accent: post.format === 'standalone' ? '#1748d2' : '',
     footnote: post.format === 'standalone' ? 'An interactive argument by Bob Davies' : 'Writing by Bob Davies',
   };
 }
@@ -55,6 +54,7 @@ function injectStandaloneMetadata(post, route) {
     route,
     type: 'article',
     article: articleMetadata(post),
+    imageRoute: postOgImageRoute(post),
     imageAlt: `Interactive essay card for ${post.title}`,
   });
   let html = post.documentHtml.replace(/^(?:\s*<!DOCTYPE html>\s*)+/i, '<!DOCTYPE html>\n');
@@ -83,6 +83,7 @@ function writePostPages(posts) {
         article: articleMetadata(post),
         post,
         og: postOg(post),
+        imageRoute: postOgImageRoute(post),
       });
       writeRaw(path.join('posts', post.slug, 'index.html'), injectStandaloneMetadata(post, route));
       return;
@@ -104,6 +105,7 @@ function writePostPages(posts) {
       article: articleMetadata(post),
       post,
       og: postOg(post),
+      imageRoute: postOgImageRoute(post),
     }));
   });
   return routes;

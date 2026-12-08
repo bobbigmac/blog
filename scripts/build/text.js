@@ -32,7 +32,16 @@ function stripTags(value) {
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]*>/g, ' ')
-  ).replace(/\s+/g, ' ').trim();
+  )
+    .replace(/\s+([,.!?;:…])/g, '$1')
+    .replace(/([“‘(\[])\s+/g, '$1')
+    .replace(/\s+([”’)\]])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function proseText(value) {
+  return stripTags(String(value || '').replace(/<figure\b[\s\S]*?<\/figure>/gi, ' '));
 }
 
 function truncate(value, length = 220) {
@@ -70,6 +79,7 @@ module.exports = {
   escapeAttr,
   escapeXml,
   stripTags,
+  proseText,
   truncate,
   slugify,
   formatDate,

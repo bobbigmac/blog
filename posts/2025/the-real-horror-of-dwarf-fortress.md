@@ -32,15 +32,23 @@ Once I built a dungeon to keep captured goblins, deep in the basement, but I end
 
 That worked fine until I failed to notice one of my citizens was a were-beast, so when I locked the whole fortress away during a siege, I didn’t realise the were-beast found their moment… The walls and floors were soaked in blood, like that scene from 28 Weeks Later, completely wiping out my fortress.
 
-<figure class="media-landscape">
+<figure class="media-wide">
   <img srcset="../../assets/posts/the-real-horror-of-dwarf-fortress/01-640.webp 640w, ../../assets/posts/the-real-horror-of-dwarf-fortress/01.jpg 1280w"
-       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 800px) calc(100vw - 40px), 760px"
+       sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 920px) calc(100vw - 40px), 880px"
        width="1280"
        height="720"
        decoding="async"
        loading="lazy"
-       alt="Screenshot of a densely packed Dwarf Fortress fortress layout with workshops, stockpiles, rooms and game interface panels."
+       aria-describedby="the-real-horror-of-dwarf-fortress-01-longdesc"
+       alt="Dwarf Fortress screenshot of a bloodied fortress corridor, with the warning “1 injured citizen; no functional hospital!”"
        src="../../assets/posts/the-real-horror-of-dwarf-fortress/01.jpg">
+  <figcaption>
+    <p>The fortress after the were-beast disaster, with the game warning that an injured citizen has no functional hospital.</p>
+    <details class="image-description" id="the-real-horror-of-dwarf-fortress-01-longdesc">
+      <summary>Image details</summary>
+      <p>The screenshot is a Dwarf Fortress game view with a walled, room-filled fortress arranged around a central north-south corridor. Red stains and scattered sprites are visible through the central route and adjoining rooms. A notification at the top identifies the cavern floor and reports a spattering of a dwarf's blood; a lower-left warning says there is one injured citizen and no functional hospital. The top bar shows the fortress under a “SIEGE” alert. In the surrounding article, this image accompanies an account of a were-beast incident that devastated the fortress.</p>
+    </details>
+  </figcaption>
 </figure>
 
 I had accidentally created a horror, but it still wasn’t as horrific as the more mundane systems that quietly eat away at a fortress…

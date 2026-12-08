@@ -13,6 +13,14 @@ function ogImageRoute(route = '') {
   return `og/${name || 'index'}.jpg`;
 }
 
+function postOgImageRoute(post = {}) {
+  const custom = String(post.ogImage || '').trim().replace(/^\/+/, '');
+  if (custom) {
+    return custom.startsWith('assets/') ? custom : `assets/posts/${post.slug}/${custom}`;
+  }
+  return `assets/posts/${post.slug}/og.jpg`;
+}
+
 function isoDate(value) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? '' : date.toISOString();
@@ -132,5 +140,6 @@ function metadataTags({
 
 module.exports = {
   ogImageRoute,
+  postOgImageRoute,
   metadataTags,
 };

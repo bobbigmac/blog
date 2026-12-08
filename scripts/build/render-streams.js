@@ -96,13 +96,14 @@ function streamOg({ posts, pagePosts, page, title, introTitle, introLede, descri
   const end = start + pagePosts.length - 1;
   return {
     kind: 'stream',
-    kicker: archive ? 'Bob’s blog' : 'Quick pick',
+    kicker: archive ? 'Writing index' : 'Quick pick',
     title: cardTitle,
     summary: first
       ? (introLede || description)
       : `Posts ${start}–${end} in this stream, further back through ${activeSlug ? title : 'the writing archive'}.`,
     count: posts.length,
-    items: pagePosts.slice(0, 4).map((post) => ({
+    items: pagePosts.slice(0, 5).map((post, index) => ({
+      number: start + index,
       title: post.title,
       meta: formatShortDate(post.date),
     })),

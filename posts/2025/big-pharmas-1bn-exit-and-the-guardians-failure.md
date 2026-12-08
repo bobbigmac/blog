@@ -53,8 +53,16 @@ My prediction? In three years’ time, we’ll get a tiny column in *Private Eye
        height="950"
        decoding="async"
        loading="lazy"
-       alt="A mocked-up newspaper column about Merck’s Camden Discovery Centre, Barratt-Redrow and investment pledges."
+       aria-describedby="big-pharmas-1bn-exit-and-the-guardians-failure-01-longdesc"
+       alt="Mock newspaper column titled “Building Blocks / Pill Pushers”, satirising Merck’s promised Camden jobs and Barratt-Redrow’s housing pledge against their reported delivery."
        src="../../assets/posts/big-pharmas-1bn-exit-and-the-guardians-failure/01.jpg">
+  <figcaption>
+    <p>A fictional, satirical newspaper-style clipping created for the article; it is not an actual newspaper report.</p>
+    <details class="image-description" id="big-pharmas-1bn-exit-and-the-guardians-failure-01-longdesc">
+      <summary>Image details</summary>
+      <p>The image is a designed, fictional newspaper clipping rather than a scan of a published newspaper. Under the all-caps headline, three short serif paragraphs contrast Merck's £1bn Camden Discovery Centre and its claimed 800 jobs with the column's assertion that none had been delivered, then compare Barratt-Redrow's annual housing pledge with a lower completion figure and share buybacks. The final italic sentence makes the satire explicit by calling investment pledges bargaining chips. The page is centred with generous margins and a subtle shadow.</p>
+    </details>
+  </figcaption>
 </figure>
 
 Even if this piece isn’t real, Private Eye is worth a subscription, btdubs. If you care about pretty much anything, it’s one of the few places still doing the real work of journalism (New Statesman does okay too), and can deliver bad news with a smile. I usually grab mine from Asda — feels vaguely illicit at checkout, like buying the world’s most boring porn.

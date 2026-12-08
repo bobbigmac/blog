@@ -23,7 +23,7 @@ The build is deliberately split under `scripts/build/`:
 - `content.js` reads trusted first-party Markdown/HTML posts, standalone embeds and tag-set configuration.
 - `render-layout.js` renders the shared page shell and registers each rendered HTML page for metadata/image generation.
 - `metadata.js` owns canonical, OpenGraph, Twitter, article and JSON-LD metadata.
-- `og-images.js` renders the per-page 1200×630 content-aware OpenGraph JPEGs with `sharp`.
+- `og-images.js` renders the 1200×630 content-aware OpenGraph JPEGs with `sharp`. Post cards are static content artefacts at `assets/posts/<slug>/og.jpg`: the build generates only missing cards and reuses existing files so custom per-post cards can be committed. Use `npm run build -- --refresh-og` (or `OG_REFRESH=1`) after changing the default card design. A post can use a custom file with `ogImage: filename.jpg` frontmatter; custom files are never overwritten. Dynamic stream/tag/page cards are still generated into `dist/og/` each build.
 - `render-article.js` renders full articles and compact post rows.
 - `render-streams.js` renders paginated ten-post streams, quick picks and search controls.
 - `render-posts.js` writes permalink pages and copies standalone interactive documents.

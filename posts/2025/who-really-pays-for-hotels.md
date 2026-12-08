@@ -74,8 +74,16 @@ Immigration isn’t the root of all our problems though, it’s barely even visi
        height="800"
        decoding="async"
        loading="lazy"
-       alt="UK government spending and income treemap breaking expenditure and revenue into labelled departmental and tax blocks."
+       aria-describedby="who-really-pays-for-hotels-01-longdesc"
+       alt="Government-finance treemap with red expenditure, blue income and orange deficit blocks; a tooltip highlights “Irregular Migration £1.3 Billion”."
        src="../../assets/posts/who-really-pays-for-hotels/01.jpg">
+  <figcaption>
+    <p>The dashboard highlights an £1.3bn “Irregular Migration” item against larger expenditure, income and deficit categories.</p>
+    <details class="image-description" id="who-really-pays-for-hotels-01-longdesc">
+      <summary>Image details</summary>
+      <p>The dashboard uses differently sized rectangles to represent government spending and income categories. Red blocks on the left are expenditure, including pensions (£135B), NHS hospitals (£100B), cost-of-living support (£80B) and education categories. Blue blocks in the middle represent income, including income tax (£220B), National Insurance (£160B), VAT (£130B) and corporation tax (£80B). A large orange block on the right is labelled deficit, approximately £475.2B. The search field contains “irregular migration”, and a dark tooltip near the lower edge reports “Irregular Migration £1.3 Billion”. The screenshot therefore foregrounds that selected item within a much larger fiscal landscape.</p>
+    </details>
+  </figcaption>
 </figure>
 
 People are angry… Some are angry for stupid racist reasons, some because they just don’t want to hear foreign on the bus or are terrified of muslims after decades of demonisation, some because their councils are broke and the general sense of social rot is spreading, and some because the whole thing feels like a giant shell game where the poorest communities always end up carrying the weight.

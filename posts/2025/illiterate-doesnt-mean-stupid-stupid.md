@@ -36,8 +36,16 @@ This year’s offender:
        height="1052"
        decoding="async"
        loading="lazy"
-       alt="Screenshot of a literacy infographic claiming 739 million people lack basic literacy skills, 54% of Americans read below a sixth-grade level, 40% of fourth graders lack basic reading skills, and 32 million US adults cannot read."
+       aria-describedby="illiterate-doesnt-mean-stupid-stupid-01-longdesc"
+       alt="Bluesky post with four literacy claims: 739 million worldwide lack basic skills; 54% of US adults read below sixth-grade level; 40% of fourth graders below basic in 2024; 32 million US adults cannot read."
        src="../../assets/posts/illiterate-doesnt-mean-stupid-stupid/01.png">
+  <figcaption>
+    <p>Screenshot of a Bluesky post repeating four literacy statistics; the captured post does not show the underlying sources or methodology.</p>
+    <details class="image-description" id="illiterate-doesnt-mean-stupid-stupid-01-longdesc">
+      <summary>Image details</summary>
+      <p>The captured social-media post has a short introduction for International Literacy Day and attributes the statistics to @planetworddc.bsky.social. Below it, four large-number tiles are arranged in a two-by-two grid: 739 million, 54%, 40% and 32 million. The first and third tiles are saturated coral; the other two are pale peach. Their smaller explanatory copy sits close to the lower edges, and the interface's small “ALT” badges overlap the panel corners. The footer shows the post date and engagement counts. The captured image does not show supporting source links or a methodology for the four claims.</p>
+    </details>
+  </figcaption>
 </figure>
 
 Looks shocking, right? Except — those numbers are misleading as fuck.

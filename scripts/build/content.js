@@ -3,7 +3,7 @@ const path = require('path');
 const MarkdownIt = require('markdown-it');
 const { POSTS_DIR, TAG_SETS_FILE } = require('./config');
 const { href, postUrl } = require('./paths');
-const { decodeEntities, stripTags, truncate, unique } = require('./text');
+const { decodeEntities, stripTags, proseText, truncate, unique } = require('./text');
 const { walkFiles } = require('./files');
 
 const markdown = new MarkdownIt({
@@ -120,7 +120,7 @@ function finishPost(post) {
     tags: unique((post.tags || []).map((tag) => String(tag).trim()).filter(Boolean)),
     body,
     text,
-    excerpt: post.excerpt || truncate(text),
+    excerpt: post.excerpt || truncate(proseText(body)),
     readingMinutes: post.readingMinutes || Math.max(1, Math.ceil(words / 210)),
     format: post.format || 'article',
   };
@@ -149,6 +149,7 @@ function readPostFiles() {
         slug,
         tags: readTags(meta.tags),
         excerpt: meta.excerpt,
+        ogImage: meta.ogImage || meta['og-image'] || '',
         format,
         readingMinutes: Number(meta.readingMinutes) || undefined,
         sourceFile: path.relative(POSTS_DIR, file).replace(/\\/g, '/'),

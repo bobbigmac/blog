@@ -63,8 +63,16 @@ The “left behind” story survives partly because it is tidy, and partly becau
        height="493"
        decoding="async"
        loading="lazy"
-       alt="Chart titled “England population stack: voted, registered non-voters, and rest of population”, comparing election-year population groups from 1979 to 2025."
+       aria-describedby="use-the-website-01-longdesc"
+       alt="Stacked chart of England’s population at election points from 1979–2025, separating voters, registered non-voters and the rest of the population, with GE and local trend lines."
        src="../../assets/posts/use-the-website/01.png">
+  <figcaption>
+    <p>The stacked columns separate voters, registered non-voters and the rest of the population at general- and local-election points; the dashed and dotted lines show the two trend series.</p>
+    <details class="image-description" id="use-the-website-01-longdesc">
+      <summary>Image details</summary>
+      <p>The chart shows a sequence of narrow stacked columns across years from 1979 to 2025. The legend distinguishes people who voted, registered non-voters and the rest of the population. A blue dashed line marks the general-election trend and an orange dotted line marks the local-election trend. The vertical axis measures people in millions; the total population represented grows from the mid-40 millions at the start of the series to just under 60 million at the end. Labels beneath the columns distinguish general-election (GE) and local-election (L) points. The lower voted portions appear in several colours, while the registered non-voter portion is grey and the remainder is hatched.</p>
+    </details>
+  </figcaption>
 </figure>
 
 More people than ever are simply not voting. It’s easy to blame distrust of politicians or lack of faith in the political system, and then never pointing at the underwhelming turnout in absolute terms.
@@ -84,8 +92,16 @@ People are angry about different things, and there is no poll question for wheth
        height="764"
        decoding="async"
        loading="lazy"
-       alt="Stacked bar chart showing how people in Manchester vote by deprivation decile, with party colours across poorest to richest groups."
+       aria-describedby="use-the-website-02-longdesc"
+       alt="Manchester chart comparing party shares across ten ward-deprivation deciles, from poorest to richest; 214 of 215 wards are declared."
        src="../../assets/posts/use-the-website/02.png">
+  <figcaption>
+    <p>Ward-level party distributions grouped by deprivation decile; 214 of Manchester’s 215 wards are included. The chart does not show individual-level voter data.</p>
+    <details class="image-description" id="use-the-website-02-longdesc">
+      <summary>Image details</summary>
+      <p>Ten equal-length horizontal stacked bars show how party results are distributed across deprivation groups, from the poorest wards at the top to the richest at the bottom. The legend names 14 parties or local groupings, including Reform UK, Labour, the Green Party, Liberal Democrats, Conservatives and several local independent groups. The strongest visible pattern is that the composition changes markedly between deciles: turquoise Reform UK segments are prominent in many poorer and middle groups, while the richest row has a large orange Liberal Democrat segment. No numerical scale or percentage labels are printed on the bars, so exact values should not be read from the image. This is a ward-level comparison grouped by deprivation decile, not an individual-level voter survey.</p>
+    </details>
+  </figcaption>
 </figure>
 
 The Manchester pattern isn’t flat, but it’s certainly not only the poor.
