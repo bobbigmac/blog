@@ -70,12 +70,28 @@ function cleanImageTag(tag, src, slug, title, filename) {
   return next;
 }
 
-async function downloadImage(url, filePath) {
-  if (fs.existsSync(filePath)) return;
+function detectedImageExtension(buffer, fallback) {
+  if (buffer.length > 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return '.jpg';
+  if (buffer.length > 8 && buffer.toString('hex', 0, 8) === '89504e470d0a1a0a') return '.png';
+  if (buffer.length > 6 && ['GIF87a', 'GIF89a'].includes(buffer.toString('ascii', 0, 6))) return '.gif';
+  if (buffer.length > 12 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') return '.webp';
+  return fallback;
+}
+
+async function downloadImage(url, basePath, fallbackExt) {
+  const candidates = [...new Set([fallbackExt, '.jpg', '.png', '.gif', '.webp'])];
+  for (const ext of candidates) {
+    const existing = `${basePath}${ext}`;
+    if (fs.existsSync(existing)) return path.basename(existing);
+  }
+
   const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 blog migration' } });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
   const buffer = Buffer.from(await response.arrayBuffer());
+  const ext = detectedImageExtension(buffer, fallbackExt);
+  const filePath = `${basePath}${ext}`;
   fs.writeFileSync(filePath, buffer);
+  return path.basename(filePath);
 }
 
 async function localiseImages(body, slug, title) {
@@ -93,8 +109,8 @@ async function localiseImages(body, slug, title) {
     imageNumber += 1;
     const pathname = new URL(srcMatch[2]).pathname;
     const ext = path.extname(pathname).toLowerCase() || '.jpg';
-    const filename = `${String(imageNumber).padStart(2, '0')}${ext}`;
-    await downloadImage(srcMatch[2], path.join(postAssets, filename));
+    const baseName = String(imageNumber).padStart(2, '0');
+    const filename = await downloadImage(srcMatch[2], path.join(postAssets, baseName), ext);
     output = output.replace(tag, cleanImageTag(tag, srcMatch[2], slug, title, filename));
   }
 
