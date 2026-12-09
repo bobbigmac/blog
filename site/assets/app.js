@@ -50,8 +50,6 @@
     const root = document.documentElement;
     const themeButton = document.querySelector('[data-theme-toggle]');
     const readabilityButton = document.querySelector('[data-readability-toggle]');
-    const themeIcon = document.querySelector('[data-theme-icon]');
-    const themeLabel = document.querySelector('[data-theme-label]');
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -75,16 +73,12 @@
       if (themeColor) themeColor.setAttribute('content', dark ? '#111514' : '#f7f7f4');
       if (!themeButton) return;
       themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      themeButton.setAttribute('aria-label', `Switch to ${dark ? 'day' : 'night'} mode`);
-      if (themeIcon) themeIcon.textContent = dark ? '☀' : '☾';
-      if (themeLabel) themeLabel.textContent = dark ? 'Day' : 'Night';
     }
 
     function applyReadability(enabled) {
       root.dataset.readability = enabled ? 'on' : 'off';
       if (!readabilityButton) return;
       readabilityButton.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-      readabilityButton.setAttribute('aria-label', `${enabled ? 'Disable' : 'Enable'} readability text`);
     }
 
     applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -453,6 +447,7 @@
   }
 
   setupRssCopy();
+  setupDisplayPreferences();
   setupExpanders();
   setupSearch();
 })();

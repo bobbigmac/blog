@@ -1,6 +1,6 @@
 # Agent notes
 
-- Build with `npm run build`; output is `dist/`. Do not run a dev server.
+- Build with `npm run build`; output is `dist/`. Use `npm run dev` for the Vite local server; shut it down when finished.
 - Never commit here; the user handles git commits.
 - `scripts/build.js` is the orchestrator. Real build behaviour belongs in focused modules under `scripts/build/`.
 - Posts live in year folders under `posts/YYYY/`. A post is either Markdown with frontmatter or an HTML fragment with frontmatter. There is no standalone/interactive post type: the same post body is rendered at the permalink and in streams.
@@ -10,6 +10,7 @@
 - Interactive post content belongs in the authored HTML at its mount point, even when initially hidden and later toggled by JavaScript. Do not use `<template>` plus client-side cloning as the source of article content, and do not leave empty mount points whose only content is client-rendered.
 - Homepage and quick-pick streams are build-time SSR, paginated ten posts per page, and remain readable without JavaScript. `posts.json` is machine-readable runtime data for search and later client-side behaviour.
 - Client-side rendering should reuse keyed post nodes and swap atomically; do not progressively reorder or relayout the stream. Search highlighting is reversible DOM decoration around those cached nodes; it must not alter scripts or otherwise break interactive post behaviour.
+- Theme/readability preferences are applied by the small synchronous script in `render-layout.js` before the stylesheet loads; `site/assets/app.js` only reflects, toggles and persists them. Do not move initial preference application to `DOMContentLoaded` or deferred runtime code.
 - Figure classes are content-aware rather than purely aspect-based: reserve `media-wide` for dense data, wide evidence or text that needs the breakout width; use `media-landscape` for ordinary screenshots/photos, `media-square` for compact square material and `media-portrait` for portrait material. Keep each image's `sizes` attribute consistent with its class.
 - Tags used by only one post are not part of the public recurring-topic index.
 - `content/post-graph.json` is the checked-in directed weighted post graph. Nodes declare reader-interest dimensions; edges carry target, shared dimension, strength and an editorial reason. The three strongest outgoing edges become the continue-reading teasers. It was seeded from tag overlap but is curated data: when adding or re-evaluating posts, use judgement to override, hoist and reorder edges rather than relying on a runtime similarity algorithm. Dimensions and reasons are maintenance data only and do not belong in the UI.
@@ -20,14 +21,14 @@
 npm run build
 ```
 
-The generated site is written to `dist/`. The published site has no runtime dependency and there is no dev-server workflow; inspect the built files directly or deploy them.
+The generated site is written to `dist/`. The published site has no runtime dependency. `npm run dev` builds once, serves the generated site through Vite at `http://localhost:5173/blog/`, rebuilds when files under `posts/`, `content/`, `site/`, `assets/` or `scripts/` change, and then triggers a browser reload.
 
 The build is deliberately split under `scripts/build/`:
 
 - `content.js` reads trusted first-party Markdown/HTML posts and tag-set configuration.
 - `render-layout.js` renders the shared page shell and registers each rendered HTML page for metadata/image generation.
 - `metadata.js` owns canonical, OpenGraph, Twitter, article and JSON-LD metadata.
-- `og-images.js` renders the 1200×630 content-aware OpenGraph JPEGs with `sharp`. Post cards are static content artefacts at `assets/posts/<slug>/og.jpg`: the build generates only missing cards and reuses existing files so custom per-post cards can be committed. Use `npm run build -- --refresh-og` (or `OG_REFRESH=1`) after changing the default card design. A post can use a custom file with `ogImage: filename.jpg` frontmatter; custom files are never overwritten. Dynamic stream/tag/page cards are still generated into `dist/og/` each build.
+- `og-images.js` renders the 1200×630 content-aware OpenGraph JPEGs with `sharp`. Post cards are static content artefacts at `assets/posts/<slug>/og.jpg`: the build generates only missing cards and reuses existing files so custom per-post cards can be committed. Use `npm run build -- --refresh-og` (or `OG_REFRESH=1`) after changing the default card design. A post can use a custom file with `ogImage: filename.jpg` frontmatter; custom files are never overwritten. Dynamic stream/tag/page cards are content-hash cached in `.cache/og/` and copied into `dist/og/`, so unchanged cards do not make every development rebuild slow.
 - `render-article.js` renders full articles and compact post rows.
 - `render-streams.js` renders paginated ten-post streams, quick picks and search controls.
 - `post-graph.js` reads and validates the curated post-recommendation graph.

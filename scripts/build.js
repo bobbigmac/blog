@@ -92,6 +92,8 @@ async function build() {
   const dynamicOgImages = await writeOpenGraphImages(
     dynamicPages,
     (page) => path.join(DIST, ogImageRoute(page.route)),
+    6,
+    { refresh: refreshPostCards },
   );
 
   const validation = assertValid({ posts, tagSets });
@@ -101,7 +103,7 @@ async function build() {
 
   console.log(`Built ${posts.length} posts into dist/ for ${absolute()}`);
   console.log(`Routes: ${validation.metrics.htmlFiles} HTML pages; quick picks ${filterSummary}`);
-  console.log(`Assets: ${copiedAssets + copiedPostAssets} files; OpenGraph: ${postOg.generated} post cards generated, ${postOg.reused} reused, ${dynamicOgImages} dynamic; output ${formatBytes(validation.metrics.totalBytes)} across ${validation.metrics.files} files`);
+  console.log(`Assets: ${copiedAssets + copiedPostAssets} files; OpenGraph: ${postOg.generated} post cards generated, ${postOg.reused} reused, ${dynamicOgImages.written} dynamic (${dynamicOgImages.generated} generated, ${dynamicOgImages.reused} reused); output ${formatBytes(validation.metrics.totalBytes)} across ${validation.metrics.files} files`);
   if (validation.warnings.length) console.log(`Validation warnings: ${validation.warnings.length}`);
 }
 

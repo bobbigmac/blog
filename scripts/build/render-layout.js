@@ -77,7 +77,7 @@ ${metadataTags({ title: socialTitle, description, route, type, article, imageRou
   <meta name="posts-json" content="${escapeAttr(href('posts.json'))}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
   <link rel="stylesheet" href="${href('assets/style.css')}">
   <script defer src="${href('assets/app.js')}"></script>
 </head>
@@ -89,10 +89,10 @@ ${metadataTags({ title: socialTitle, description, route, type, article, imageRou
         <span>Bob's blog <span class="brand-section">- Posts</span></span>
       </a>
       <nav class="site-nav" aria-label="Site navigation">
-        <button class="nav-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to night mode">
-          <span class="nav-toggle-icon" aria-hidden="true" data-theme-icon>☾</span><span class="nav-toggle-text" data-theme-label>Night</span>
+        <button class="nav-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle day or night mode">
+          <span class="nav-toggle-icon theme-icon" aria-hidden="true"></span><span class="nav-toggle-text theme-label" aria-hidden="true"></span>
         </button>
-        <button class="nav-toggle nav-toggle-readability" type="button" data-readability-toggle aria-pressed="false" aria-label="Enable readability text">
+        <button class="nav-toggle nav-toggle-readability" type="button" data-readability-toggle aria-pressed="false" aria-label="Toggle readability text">
           <span class="nav-toggle-icon readability-icon" aria-hidden="true">Aa</span><span class="nav-toggle-text">Read</span>
         </button>
         <a href="${href('tags/')}">Tags</a>

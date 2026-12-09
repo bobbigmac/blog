@@ -1,7 +1,8 @@
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const { SITE_ASSETS } = require('./config');
+const { ROOT, SITE_ASSETS } = require('./config');
 const { decodeEntities, stripTags, truncateAtSentence, paragraphsFromBody, openingFromBody } = require('./text');
 
 const WIDTH = 1200;
@@ -391,22 +392,75 @@ async function writeOpenGraphImage(page, outFile) {
   return streamCard(page, outFile);
 }
 
+const rendererFingerprint = fs.readFileSync(__filename);
+
+function openGraphCacheKey(page) {
+  const post = page.post || null;
+  const relevant = {
+    kind: page.kind || '',
+    route: page.route || '',
+    title: page.title || '',
+    description: page.description || '',
+    og: page.og || {},
+    post: post ? {
+      title: post.title || '',
+      date: post.date || '',
+      readingMinutes: post.readingMinutes || 0,
+      tags: post.tags || [],
+      visibleTags: post.visibleTags || [],
+      text: post.text || '',
+      body: post.body || '',
+    } : null,
+  };
+  const hash = crypto.createHash('sha256');
+  hash.update(rendererFingerprint);
+  hash.update(sharp.versions.sharp || '');
+  const avatarFile = path.join(SITE_ASSETS, 'avatar.jpg');
+  if (fs.existsSync(avatarFile)) hash.update(fs.readFileSync(avatarFile));
+  hash.update(JSON.stringify(relevant));
+  return hash.digest('hex');
+}
+
+async function writeOpenGraphImages(pages, fileForPage, concurrency = 6, { refresh = false } = {}) {
+  const cacheDir = path.join(ROOT, '.cache', 'og');
+  fs.mkdirSync(cacheDir, { recursive: true });
+  const usedCacheFiles = new Set();
+  let index = 0;
+  let generated = 0;
+  let reused = 0;
+
+  async function worker() {
+    while (index < pages.length) {
+      const page = pages[index];
+      index += 1;
+      const outFile = fileForPage(page);
+      const cacheFile = path.join(cacheDir, `${openGraphCacheKey(page)}.jpg`);
+      usedCacheFiles.add(path.basename(cacheFile));
+
+      if (refresh || !fs.existsSync(cacheFile)) {
+        await writeOpenGraphImage(page, cacheFile);
+        generated += 1;
+      } else {
+        reused += 1;
+      }
+
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      fs.copyFileSync(cacheFile, outFile);
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, pages.length) }, worker));
+
+  for (const file of fs.readdirSync(cacheDir)) {
+    if (file.endsWith('.jpg') && !usedCacheFiles.has(file)) fs.rmSync(path.join(cacheDir, file), { force: true });
+  }
+
+  return { written: pages.length, generated, reused };
+}
+
 module.exports = {
   WIDTH,
   HEIGHT,
   writeOpenGraphImage,
-  writeOpenGraphImages: async (pages, fileForPage, concurrency = 6) => {
-    let index = 0;
-    let written = 0;
-    async function worker() {
-      while (index < pages.length) {
-        const page = pages[index];
-        index += 1;
-        await writeOpenGraphImage(page, fileForPage(page));
-        written += 1;
-      }
-    }
-    await Promise.all(Array.from({ length: Math.min(concurrency, pages.length) }, worker));
-    return written;
-  },
+  writeOpenGraphImages,
 };
