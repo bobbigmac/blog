@@ -55,8 +55,29 @@ function layout({
   <title>${escapeHtml(pageTitle)}</title>
 ${metadataTags({ title: socialTitle, description, route, type, article, imageRoute: imageRoute || undefined, noindex })}
   <meta name="theme-color" content="#f7f7f4">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let theme = 'light';
+      try {
+        const stored = localStorage.getItem('blog-theme');
+        theme = stored === 'dark' || stored === 'light'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.readability = localStorage.getItem('blog-readability') === '1' ? 'on' : 'off';
+      } catch {
+        root.dataset.readability = 'off';
+      }
+      root.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#111514' : '#f7f7f4');
+    })();
+  </script>
   <meta name="posts-json" content="${escapeAttr(href('posts.json'))}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
   <link rel="stylesheet" href="${href('assets/style.css')}">
   <script defer src="${href('assets/app.js')}"></script>
 </head>
@@ -65,10 +86,15 @@ ${metadataTags({ title: socialTitle, description, route, type, article, imageRou
     <div class="site-header-inner">
       <a class="brand" href="${href()}" aria-label="${escapeAttr(SITE_SHORT_TITLE)} home">
         <img class="brand-mark" src="${href('assets/avatar.jpg')}" alt="Illustrated close-up portrait of Bob Davies, with dark hair, a moustache and a full beard." width="30" height="30">
-        <span>Bob's blog</span>
+        <span>Bob's blog <span class="brand-section">- Posts</span></span>
       </a>
       <nav class="site-nav" aria-label="Site navigation">
-        <a class="nav-posts" href="${href()}">Posts</a>
+        <button class="nav-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to night mode">
+          <span class="nav-toggle-icon" aria-hidden="true" data-theme-icon>☾</span><span class="nav-toggle-text" data-theme-label>Night</span>
+        </button>
+        <button class="nav-toggle nav-toggle-readability" type="button" data-readability-toggle aria-pressed="false" aria-label="Enable readability text">
+          <span class="nav-toggle-icon readability-icon" aria-hidden="true">Aa</span><span class="nav-toggle-text">Read</span>
+        </button>
         <a href="${href('tags/')}">Tags</a>
         <a href="${href('feed.xml')}" data-copy-rss="${escapeAttr(absolute('feed.xml'))}">Copy RSS</a>
         <span class="visually-hidden" data-copy-status aria-live="polite"></span>

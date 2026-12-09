@@ -1520,6 +1520,20 @@ readingMinutes: 12
         panel.hidden = false;
         trigger.setAttribute('aria-expanded', 'true');
       }
+
+      function openPanelWithAncestors(trigger) {
+        const chain = [];
+        let panel = trigger.closest('.claim-panel');
+        while (panel) {
+          const scope = panel.parentElement.closest('.claim-panel') || panel.closest('.passage') || document;
+          const parentTrigger = scope.querySelector(`[data-claim="${panel.dataset.panel}"]`);
+          if (!parentTrigger) break;
+          chain.unshift(parentTrigger);
+          panel = parentTrigger.closest('.claim-panel');
+        }
+        for (const parent of chain) openPanel(parent);
+        openPanel(trigger);
+      }
       document.addEventListener('click', event => {
         const sourceToggle = event.target.closest('.sources-toggle');
         if (sourceToggle) {
@@ -1546,8 +1560,7 @@ readingMinutes: 12
       });
       document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
-        const opened = [...document.querySelectorAll('[data-panel]:not([hidden])')].filter(p => p.children
-        .length);
+        const opened = [...document.querySelectorAll('[data-panel]:not([hidden])')].filter(p => p.children.length);
         if (!opened.length) return;
         const panel = opened[opened.length - 1],
           key = panel.dataset.panel;
@@ -1557,7 +1570,7 @@ readingMinutes: 12
       });
       const hashTrigger = document.getElementById(window.location.hash.slice(1));
       if (hashTrigger?.matches('[data-claim]')) {
-        openPanel(hashTrigger);
+        openPanelWithAncestors(hashTrigger);
         window.setTimeout(() => hashTrigger.scrollIntoView({
           block: 'center'
         }), 0);

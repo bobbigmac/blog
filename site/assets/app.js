@@ -46,6 +46,69 @@
     });
   }
 
+  function setupDisplayPreferences() {
+    const root = document.documentElement;
+    const themeButton = document.querySelector('[data-theme-toggle]');
+    const readabilityButton = document.querySelector('[data-readability-toggle]');
+    const themeIcon = document.querySelector('[data-theme-icon]');
+    const themeLabel = document.querySelector('[data-theme-label]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function stored(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
+
+    function store(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {}
+    }
+
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      if (themeColor) themeColor.setAttribute('content', dark ? '#111514' : '#f7f7f4');
+      if (!themeButton) return;
+      themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      themeButton.setAttribute('aria-label', `Switch to ${dark ? 'day' : 'night'} mode`);
+      if (themeIcon) themeIcon.textContent = dark ? '☀' : '☾';
+      if (themeLabel) themeLabel.textContent = dark ? 'Day' : 'Night';
+    }
+
+    function applyReadability(enabled) {
+      root.dataset.readability = enabled ? 'on' : 'off';
+      if (!readabilityButton) return;
+      readabilityButton.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      readabilityButton.setAttribute('aria-label', `${enabled ? 'Disable' : 'Enable'} readability text`);
+    }
+
+    applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    applyReadability(root.dataset.readability === 'on');
+
+    themeButton?.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      store('blog-theme', next);
+    });
+
+    readabilityButton?.addEventListener('click', () => {
+      const next = root.dataset.readability !== 'on';
+      applyReadability(next);
+      store('blog-readability', next ? '1' : '0');
+    });
+
+    const followSystemTheme = (event) => {
+      if (!stored('blog-theme')) applyTheme(event.matches ? 'dark' : 'light');
+    };
+    if (systemDark?.addEventListener) systemDark.addEventListener('change', followSystemTheme);
+    else if (systemDark?.addListener) systemDark.addListener(followSystemTheme);
+  }
+
   function enhanceExpanders(root = document) {
     for (const trigger of root.querySelectorAll('[data-expand]')) {
       if (trigger.dataset.expandEnhanced) continue;
