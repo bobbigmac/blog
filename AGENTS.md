@@ -10,6 +10,7 @@
 - Client-side rendering should reuse keyed post nodes and swap atomically; do not progressively reorder or relayout the stream. Search highlighting is reversible DOM decoration around those cached nodes; it must not alter scripts, and it must include `<template>` contents so matches remain marked when interactive panel content is cloned.
 - Figure classes are content-aware rather than purely aspect-based: reserve `media-wide` for dense data, wide evidence or text that needs the breakout width; use `media-landscape` for ordinary screenshots/photos, `media-square` for compact square material and `media-portrait` for portrait material. Keep each image's `sizes` attribute consistent with its class.
 - Tags used by only one post are not part of the public recurring-topic index.
+- `content/post-graph.json` is the checked-in directed weighted post graph. Nodes declare reader-interest dimensions; edges carry target, shared dimension, strength and an editorial reason. The three strongest outgoing edges become the continue-reading teasers. It was seeded from tag overlap but is curated data: when adding or re-evaluating posts, use judgement to override, hoist and reorder edges rather than relying on a runtime similarity algorithm. Dimensions and reasons are maintenance data only and do not belong in the UI.
 
 ## Build
 
@@ -27,7 +28,8 @@ The build is deliberately split under `scripts/build/`:
 - `og-images.js` renders the 1200×630 content-aware OpenGraph JPEGs with `sharp`. Post cards are static content artefacts at `assets/posts/<slug>/og.jpg`: the build generates only missing cards and reuses existing files so custom per-post cards can be committed. Use `npm run build -- --refresh-og` (or `OG_REFRESH=1`) after changing the default card design. A post can use a custom file with `ogImage: filename.jpg` frontmatter; custom files are never overwritten. Dynamic stream/tag/page cards are still generated into `dist/og/` each build.
 - `render-article.js` renders full articles and compact post rows.
 - `render-streams.js` renders paginated ten-post streams, quick picks and search controls.
-- `render-posts.js` writes permalink pages.
+- `post-graph.js` reads and validates the curated post-recommendation graph.
+- `render-posts.js` writes permalink pages, including graph-selected continue-reading teasers.
 - `render-filters.js` writes curated tag-set streams.
 - `render-taxonomy.js` writes recurring-tag indexes and tag pages.
 - `render-data.js` writes `posts.json` and `tag-sets.json` for client-side search and future runtime behaviour.

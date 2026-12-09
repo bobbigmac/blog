@@ -1,9 +1,10 @@
 const { SITE_SHORT_TITLE } = require('./config');
 const { href, postUrl } = require('./paths');
-const { escapeHtml, proseText, truncate } = require('./text');
+const { escapeHtml, escapeAttr, proseText, truncate, openingFromBody } = require('./text');
 const { layout } = require('./render-layout');
 const { postOgImageRoute } = require('./metadata');
 const { articleHtml } = require('./render-article');
+const { continueReadingEdges } = require('./post-graph');
 const { writeFile } = require('./files');
 
 function neighboursHtml(previous, next) {
@@ -12,6 +13,29 @@ function neighboursHtml(previous, next) {
     ${previous ? `<a class="previous" href="${href(postUrl(previous))}"><span>Newer</span>${escapeHtml(previous.title)}</a>` : '<span></span>'}
     ${next ? `<a class="next" href="${href(postUrl(next))}"><span>Older</span>${escapeHtml(next.title)}</a>` : '<span></span>'}
   </nav>`;
+}
+
+function continueReadingHtml(post, postsBySlug, postGraph) {
+  const edges = continueReadingEdges(postGraph, post.slug, 3);
+  if (!edges.length) return '';
+
+  const cards = edges.map((edge, index) => {
+    const target = postsBySlug.get(edge.target);
+    const summary = openingFromBody(target.body, 240) || target.excerpt;
+    return `<a class="continue-card${index === 0 ? ' featured' : ''}" href="${href(postUrl(target))}">
+      <span class="continue-card-kicker">${target.readingMinutes} min read</span>
+      <strong>${escapeHtml(target.title)}</strong>
+      <span class="continue-card-summary">${escapeHtml(summary)}</span>
+      <span class="continue-card-action" aria-hidden="true">Read next</span>
+    </a>`;
+  }).join('\n      ');
+
+  return `<section class="continue-reading" aria-labelledby="continue-reading-${escapeAttr(post.slug)}">
+    <h2 id="continue-reading-${escapeAttr(post.slug)}">Continue reading</h2>
+    <div class="continue-reading-list">
+      ${cards}
+    </div>
+  </section>`;
 }
 
 function articleMetadata(post) {
@@ -43,8 +67,9 @@ function postOg(post) {
   };
 }
 
-function writePostPages(posts) {
+function writePostPages(posts, postGraph) {
   const routes = [];
+  const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
   posts.forEach((post, index) => {
     const route = postUrl(post);
     routes.push(route);
@@ -52,6 +77,7 @@ function writePostPages(posts) {
     const body = `    <div class="post-shell wrap">
       <p class="section-link"><a href="${href()}">${escapeHtml(SITE_SHORT_TITLE)}</a></p>
       ${articleHtml(post, { detail: true })}
+      ${continueReadingHtml(post, postsBySlug, postGraph)}
       ${neighboursHtml(posts[index - 1], posts[index + 1])}
     </div>`;
 

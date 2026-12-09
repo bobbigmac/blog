@@ -10,6 +10,7 @@ const {
 } = require('./build/config');
 const { absolute, archivePageUrl } = require('./build/paths');
 const { readPosts, readTagSets } = require('./build/content');
+const { readPostGraph } = require('./build/post-graph');
 const { copyDir, writeRaw } = require('./build/files');
 const { writePostPages } = require('./build/render-posts');
 const { writeTags, markRecurringTags } = require('./build/render-taxonomy');
@@ -61,9 +62,10 @@ async function build() {
 
   const posts = readPosts();
   const tagSets = readTagSets();
+  const postGraph = readPostGraph(posts);
   markRecurringTags(posts);
 
-  const postRoutes = writePostPages(posts);
+  const postRoutes = writePostPages(posts, postGraph);
   const archiveRoutes = writeArchiveStreams(posts, tagSets, archivePageUrl);
   const filterResult = writeFilterStreams(posts, tagSets);
   const tagResult = writeTags(posts, tagSets);

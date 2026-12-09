@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 const { SITE_ASSETS } = require('./config');
-const { decodeEntities, stripTags } = require('./text');
+const { decodeEntities, stripTags, truncateAtSentence, paragraphsFromBody, openingFromBody } = require('./text');
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -108,52 +108,6 @@ function singleLine(text, maxWidth, size, family) {
 
 function formatCardDate(value) {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
-}
-
-function truncateAtSentence(text, maxChars) {
-  const value = clean(text);
-  if (value.length <= maxChars) return value;
-  const cut = value.slice(0, maxChars);
-  let sentenceEnd = -1;
-  for (const match of cut.matchAll(/[.!?]+(?:["”’)\]]+)?(?=\s)/g)) {
-    sentenceEnd = match.index + match[0].length;
-  }
-  if (sentenceEnd > maxChars * 0.28) return cut.slice(0, sentenceEnd);
-  const wordEnd = Math.max(cut.lastIndexOf(' '), Math.floor(maxChars * 0.72));
-  let fragment = cut.slice(0, wordEnd).replace(/[\s,;:]+$/, '');
-  const openParen = fragment.lastIndexOf('(');
-  const openCount = (fragment.match(/\(/g) || []).length;
-  const closeCount = (fragment.match(/\)/g) || []).length;
-  if (openCount > closeCount && openParen > fragment.length - 48) {
-    fragment = fragment.slice(0, openParen).replace(/[\s,;:]+$/, '');
-  }
-  return `${fragment}…`;
-}
-
-function proseHtml(body) {
-  return String(body || '').replace(/<figure\b[\s\S]*?<\/figure>/gi, ' ');
-}
-
-function paragraphsFromBody(body) {
-  const html = proseHtml(body)
-    .replace(/<aside\b[^>]*class=["'][^"']*reference-block[^"']*["'][^>]*>[\s\S]*?<\/aside>/gi, ' ')
-    .replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, ' ');
-  const paragraphs = [];
-  for (const match of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const text = clean(decodeEntities(stripTags(match[1])));
-    const commandLike = /^(?:[$>]\s*)?(?:git\s+(?:add|branch|checkout|clone|commit|merge|pull|push|rebase|status)|npm\s+(?:ci|install|publish|run)|node\s+[\w.-]|python3?\s+[\w.-]|cd\s+\S|curl\s+\S|ffmpeg\s+)/i.test(text);
-    if (text.length >= 24 && !commandLike) paragraphs.push(text);
-  }
-  return paragraphs;
-}
-
-function openingFromBody(body, maxChars = 330) {
-  const paragraphs = [];
-  for (const text of paragraphsFromBody(body)) {
-    paragraphs.push(text);
-    if (paragraphs.join(' ').length >= maxChars * 0.72) break;
-  }
-  return truncateAtSentence(paragraphs.join(' '), maxChars);
 }
 
 function laterBeatsFromBody(body, opening) {

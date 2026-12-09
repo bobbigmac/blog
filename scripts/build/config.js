@@ -5,6 +5,7 @@ const DIST = path.join(ROOT, 'dist');
 const CONTENT_DIR = path.join(ROOT, 'content');
 const POSTS_DIR = path.join(ROOT, 'posts');
 const TAG_SETS_FILE = path.join(CONTENT_DIR, 'tag-sets.json');
+const POST_GRAPH_FILE = path.join(CONTENT_DIR, 'post-graph.json');
 const SITE_ASSETS = path.join(ROOT, 'site', 'assets');
 const POST_ASSETS = path.join(ROOT, 'assets', 'posts');
 
@@ -22,6 +23,7 @@ module.exports = {
   CONTENT_DIR,
   POSTS_DIR,
   TAG_SETS_FILE,
+  POST_GRAPH_FILE,
   SITE_ASSETS,
   POST_ASSETS,
   BASE_PATH,
