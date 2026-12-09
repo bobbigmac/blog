@@ -89,11 +89,11 @@ ${metadataTags({ title: socialTitle, description, route, type, article, imageRou
         <span>Bob's blog <span class="brand-section">- Posts</span></span>
       </a>
       <nav class="site-nav" aria-label="Site navigation">
-        <button class="nav-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle day or night mode">
-          <span class="nav-toggle-icon theme-icon" aria-hidden="true"></span><span class="nav-toggle-text theme-label" aria-hidden="true"></span>
+        <button class="nav-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Night mode">
+          <span class="nav-toggle-icon theme-icon" aria-hidden="true"></span>
         </button>
-        <button class="nav-toggle nav-toggle-readability" type="button" data-readability-toggle aria-pressed="false" aria-label="Toggle readability text">
-          <span class="nav-toggle-icon readability-icon" aria-hidden="true">Aa</span><span class="nav-toggle-text">Read</span>
+        <button class="nav-toggle nav-toggle-readability" type="button" data-readability-toggle aria-pressed="false" aria-label="Readability mode">
+          <span class="nav-toggle-icon readability-icon" aria-hidden="true">Aa</span>
         </button>
         <a href="${href('tags/')}">Tags</a>
         <a href="${href('feed.xml')}" data-copy-rss="${escapeAttr(absolute('feed.xml'))}">Copy RSS</a>
