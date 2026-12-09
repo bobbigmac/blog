@@ -138,6 +138,8 @@ function tagsMatch(postTags, setTags) {
 }
 
 module.exports = {
+  parseFrontmatter,
+  readTags,
   readPosts,
   readTagSets,
   tagsMatch,

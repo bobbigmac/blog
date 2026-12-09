@@ -6,7 +6,10 @@
   "scripts": {
     "build": "node scripts/build.js",
     "check": "npm run build",
-    "dev": "npm run build && vite"
+    "dev": "npm run build && vite",
+    "posts:sync": "node scripts/sync-posts.js",
+    "posts:remove": "node scripts/remove-post.js",
+    "posts:ingest": "node scripts/ingest-post.js"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
