@@ -56,6 +56,11 @@ function layout({
 ${metadataTags({ title: socialTitle, description, route, type, article, imageRoute: imageRoute || undefined, noindex })}
   <meta name="theme-color" content="#f7f7f4">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="${href('assets/favicon.ico')}">
+  <link rel="icon" type="image/png" sizes="32x32" href="${href('assets/favicon-32x32.png')}">
+  <link rel="icon" type="image/png" sizes="16x16" href="${href('assets/favicon-16x16.png')}">
+  <link rel="apple-touch-icon" href="${href('assets/apple-touch-icon.png')}">
+  <link rel="manifest" href="${href('assets/site.webmanifest')}">
   <script>
     (() => {
       const root = document.documentElement;
