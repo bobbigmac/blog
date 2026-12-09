@@ -52,9 +52,9 @@ function writeTags(posts, tagSets = []) {
       <h1>Recurring topics</h1>
       <p>Software and work, power and public services, media systems, digital culture, games and design.</p>
     </section>
-    <section class="tag-index wrap">
-      ${recurring.map((entry) => `<a class="tag-index-item" href="${href(`tags/${entry.slug}/`)}"><span>${escapeHtml(entry.tag)}</span><strong>${entry.posts.length}</strong></a>`).join('\n      ')}
-    </section>`;
+    <ul class="tag-index wrap" role="list">
+      ${recurring.map((entry) => `<li><a class="tag-index-item" href="${href(`tags/${entry.slug}/`)}"><span>${escapeHtml(entry.tag)}</span><strong>${entry.posts.length}<span class="visually-hidden"> ${entry.posts.length === 1 ? 'post' : 'posts'}</span></strong></a></li>`).join('\n      ')}
+    </ul>`;
 
   const tagIndexDescription = 'Recurring topics in writing on software, politics, media, design and digital culture.';
   const prominentTags = prominentTagsForCard(recurring, tagSets);

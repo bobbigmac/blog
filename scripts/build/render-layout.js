@@ -82,13 +82,14 @@ ${metadataTags({ title: socialTitle, description, route, type, article, imageRou
   <script defer src="${href('assets/app.js')}"></script>
 </head>
 <body class="${escapeAttr(pageClass)}" data-base-path="${escapeAttr(href())}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="${href()}" aria-label="${escapeAttr(SITE_SHORT_TITLE)} home">
-        <img class="brand-mark" src="${href('assets/avatar.jpg')}" alt="Illustrated close-up portrait of Bob Davies, with dark hair, a moustache and a full beard." width="30" height="30">
+        <img class="brand-mark" src="${href('assets/avatar.jpg')}" alt="" width="30" height="30">
         <span>Bob's blog <span class="brand-section">- Posts</span></span>
       </a>
-      <nav class="site-nav" aria-label="Site navigation">
+      <nav class="site-nav" aria-label="Site">
         <button class="nav-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Night mode">
           <span class="nav-toggle-icon theme-icon" aria-hidden="true"></span>
         </button>
@@ -97,11 +98,11 @@ ${metadataTags({ title: socialTitle, description, route, type, article, imageRou
         </button>
         <a href="${href('tags/')}">Tags</a>
         <a href="${href('feed.xml')}" data-copy-rss="${escapeAttr(absolute('feed.xml'))}">Copy RSS</a>
-        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+        <span class="visually-hidden" data-copy-status role="status" aria-atomic="true"></span>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
 ${body}
   </main>
   <footer class="site-footer">

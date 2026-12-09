@@ -22,7 +22,7 @@ function continueReadingHtml(post, postsBySlug, postGraph) {
   const cards = edges.map((edge, index) => {
     const target = postsBySlug.get(edge.target);
     const summary = openingFromBody(target.body, 240) || target.excerpt;
-    return `<a class="continue-card${index === 0 ? ' featured' : ''}" href="${href(postUrl(target))}">
+    return `<a class="continue-card${index === 0 ? ' featured' : ''}" href="${href(postUrl(target))}" aria-label="Read next: ${escapeAttr(target.title)}">
       <span class="continue-card-kicker">${target.readingMinutes} min read</span>
       <strong>${escapeHtml(target.title)}</strong>
       <span class="continue-card-summary">${escapeHtml(summary)}</span>
@@ -75,7 +75,7 @@ function writePostPages(posts, postGraph) {
     routes.push(route);
 
     const body = `    <div class="post-shell wrap">
-      <p class="section-link"><a href="${href()}">${escapeHtml(SITE_SHORT_TITLE)}</a></p>
+      <p class="section-link"><a href="${href()}">${escapeHtml(SITE_SHORT_TITLE)}<span class="visually-hidden"> — back to all posts</span></a></p>
       ${articleHtml(post, { detail: true })}
       ${continueReadingHtml(post, postsBySlug, postGraph)}
       ${neighboursHtml(posts[index - 1], posts[index + 1])}

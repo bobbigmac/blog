@@ -29,15 +29,20 @@
       event.preventDefault();
       const original = 'Copy RSS';
       const status = document.querySelector('[data-copy-status]');
+      const announce = (message) => {
+        if (!status) return;
+        status.textContent = '';
+        window.setTimeout(() => { status.textContent = message; }, 20);
+      };
       try {
         const copied = await copyText(link.dataset.copyRss || link.href);
         if (!copied) throw new Error('copy failed');
         link.textContent = 'Copied';
         link.classList.add('copied');
-        if (status) status.textContent = 'RSS feed address copied';
+        announce('RSS feed address copied');
       } catch {
         link.textContent = 'RSS feed';
-        if (status) status.textContent = 'Copying failed; opening the feed link still works';
+        announce('Copying failed');
       }
       window.setTimeout(() => {
         link.textContent = original;
@@ -298,7 +303,7 @@
     function highlightMatches(root, terms) {
       clearHighlights(root);
       if (!terms.length) return;
-      const blocked = 'script,style,noscript,iframe,object,svg,input,textarea,select';
+      const blocked = 'script,style,noscript,iframe,object,svg,input,textarea,select,.visually-hidden';
       for (const scope of highlightScopes(root)) {
         const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
           acceptNode(node) {
@@ -345,17 +350,24 @@
       searchPagination.replaceChildren();
     }
 
-    function pagerButton(label, targetPage, disabled, rel) {
+    function moveFocusToResults() {
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      stream.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+      const firstResult = stream.querySelector('.essay-title a');
+      (firstResult || stream).focus({ preventScroll: true });
+    }
+
+    function pagerButton(label, targetPage, disabled) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'pagination-step pagination-button';
       button.textContent = label;
+      button.setAttribute('aria-label', `${label} search results`);
       button.disabled = disabled;
-      if (rel) button.setAttribute('rel', rel);
-      button.addEventListener('click', () => {
+      button.addEventListener('click', async () => {
         page = targetPage;
-        renderSearch();
-        stream.scrollIntoView({ block: 'start' });
+        await renderSearch();
+        moveFocusToResults();
       });
       return button;
     }
@@ -367,7 +379,7 @@
         return;
       }
       searchPagination.hidden = false;
-      searchPagination.appendChild(pagerButton('Newer', page - 1, page <= 1, 'prev'));
+      searchPagination.appendChild(pagerButton('Newer', page - 1, page <= 1));
 
       const list = document.createElement('ol');
       for (let number = 1; number <= pageCount; number += 1) {
@@ -376,17 +388,21 @@
         button.type = 'button';
         button.textContent = String(number);
         button.className = 'pagination-button';
+        const context = document.createElement('span');
+        context.className = 'visually-hidden';
+        context.textContent = ` of ${pageCount} search result pages`;
+        button.appendChild(context);
         if (number === page) button.setAttribute('aria-current', 'page');
-        button.addEventListener('click', () => {
+        button.addEventListener('click', async () => {
           page = number;
-          renderSearch();
-          stream.scrollIntoView({ block: 'start' });
+          await renderSearch();
+          moveFocusToResults();
         });
         item.appendChild(button);
         list.appendChild(item);
       }
       searchPagination.appendChild(list);
-      searchPagination.appendChild(pagerButton('Older', page + 1, page >= pageCount, 'next'));
+      searchPagination.appendChild(pagerButton('Older', page + 1, page >= pageCount));
     }
 
     async function renderSearch() {
@@ -435,7 +451,8 @@
 
       if (status) {
         const noun = matches.length === 1 ? 'result' : 'results';
-        status.textContent = `${matches.length} ${noun} for “${input.value.trim()}”`;
+        const resultText = `${matches.length} ${noun} for “${input.value.trim()}”`;
+        status.textContent = pageCount > 1 ? `${resultText}; showing page ${page} of ${pageCount}` : resultText;
       }
     }
 

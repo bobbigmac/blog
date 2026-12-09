@@ -26,14 +26,14 @@ function quickPicksHtml(tagSets, activeSlug = '') {
 }
 
 function streamControlsHtml(tagSets, activeSlug = '') {
-  return `<section class="stream-controls wrap" aria-label="Find writing">
+  return `<search class="stream-controls wrap">
     <div class="search-row">
       <label for="post-search">Search writing</label>
       <input id="post-search" data-search-input type="search" placeholder="Try ‘iPlayer’, ‘austerity’, ‘Dwarf Fortress’…" autocomplete="off">
-      <p class="search-status" data-search-status aria-live="polite"></p>
+      <p class="search-status" data-search-status role="status" aria-atomic="true"></p>
     </div>
     ${quickPicksHtml(tagSets, activeSlug)}
-  </section>`;
+  </search>`;
 }
 
 function paginationHtml(page, pageCount, routeForPage) {
@@ -46,7 +46,7 @@ function paginationHtml(page, pageCount, routeForPage) {
     : '<span class="pagination-step pagination-disabled" aria-hidden="true">Older</span>';
   const numbers = Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => {
     const current = number === page ? ' aria-current="page"' : '';
-    return `<li><a href="${href(routeForPage(number))}"${current}>${number}</a></li>`;
+    return `<li><a href="${href(routeForPage(number))}"${current}>${number}<span class="visually-hidden"> of ${pageCount} pages</span></a></li>`;
   }).join('\n      ');
 
   return `<nav class="pagination wrap" data-static-pagination aria-label="Pages">
@@ -64,7 +64,7 @@ function streamBody({ pagePosts, page, pageCount, routeForPage, tagSets, activeS
       ${introLede ? `<p>${escapeHtml(introLede)}</p>` : ''}
     </section>
     ${streamControlsHtml(tagSets, activeSlug)}
-    <section class="stream wrap" data-stream aria-label="Posts">
+    <section class="stream wrap" data-stream aria-label="Posts" tabindex="-1">
       ${pagePosts.map(streamArticleHtml).join('\n      ')}
       <p class="no-results" data-no-results hidden>Nothing matches that search.</p>
     </section>

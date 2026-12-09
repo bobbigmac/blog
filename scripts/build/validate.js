@@ -60,6 +60,35 @@ function validateDist() {
       if (count !== 1) errors.push(`${relativeFile} has ${count} ${label} metadata entries`);
     }
 
+    if ((html.match(/<a\s+class="skip-link"\s+href="#main-content"/g) || []).length !== 1) {
+      errors.push(`${relativeFile} does not have exactly one skip link to main content`);
+    }
+    if ((html.match(/<main\s+id="main-content"\s+tabindex="-1"/g) || []).length !== 1) {
+      errors.push(`${relativeFile} does not have exactly one focusable main landmark`);
+    }
+
+    for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+      if (!/\salt\s*=/i.test(match[0])) errors.push(`${relativeFile} has an image without an alt attribute`);
+    }
+
+    for (const match of html.matchAll(/(<a\b(?=[^>]*\btarget\s*=\s*(?:"_blank"|'_blank'))[^>]*>)([\s\S]*?)(<\/a>)/gi)) {
+      if (!/opens in a new (?:tab|window)/i.test(match[2])) {
+        errors.push(`${relativeFile} has a target="_blank" link without new-tab text for assistive technology`);
+      }
+    }
+
+    if (/<section\b[^>]*class="[^"]*claim-panel/.test(html)) {
+      errors.push(`${relativeFile} uses landmark sections for repeated claim panels instead of named groups`);
+    }
+
+    for (const match of html.matchAll(/\saria-controls=["']([^"']+)["']/gi)) {
+      for (const id of match[1].trim().split(/\s+/)) {
+        if (!new RegExp(`\\sid=["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html)) {
+          errors.push(`${relativeFile} has aria-controls referencing missing id ${id}`);
+        }
+      }
+    }
+
     const ogImage = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/);
     if (ogImage) {
       const localUrl = ogImage[1].startsWith(SITE_ORIGIN) ? ogImage[1].slice(SITE_ORIGIN.length) : ogImage[1];

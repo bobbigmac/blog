@@ -1,8 +1,18 @@
 const { href, postUrl, tagUrl } = require('./paths');
 const { escapeHtml, escapeAttr, formatDate, formatShortDate } = require('./text');
 
+function warnAboutNewTabLinks(html) {
+  return String(html || '').replace(
+    /(<a\b(?=[^>]*\btarget\s*=\s*(?:"_blank"|'_blank'))[^>]*>)([\s\S]*?)(<\/a>)/gi,
+    (match, opening, content, closing) => {
+      if (/opens in a new (?:tab|window)/i.test(content)) return match;
+      return `${opening}${content}<span class="visually-hidden"> (opens in a new tab)</span>${closing}`;
+    },
+  );
+}
+
 function renderTagLinks(tags) {
-  return tags.map((tag) => `<a href="${href(tagUrl(tag))}">${escapeHtml(tag)}</a>`).join('<span aria-hidden="true">, </span>');
+  return tags.map((tag) => `<li><a href="${href(tagUrl(tag))}">${escapeHtml(tag)}</a></li>`).join('');
 }
 
 function articleHtml(post, { detail = false } = {}) {
@@ -20,9 +30,9 @@ function articleHtml(post, { detail = false } = {}) {
     <${heading} class="essay-title">${detail ? title : `<a href="${permalink}">${title}</a>`}</${heading}>
   </header>
   <div class="post-content">
-${post.body}
+${warnAboutNewTabLinks(post.body)}
   </div>
-  ${(post.visibleTags || post.tags).length ? `<footer class="essay-footer"><span class="essay-tags-label">Tagged</span><span class="essay-tags">${renderTagLinks(post.visibleTags || post.tags)}</span></footer>` : ''}
+  ${(post.visibleTags || post.tags).length ? `<footer class="essay-footer"><span class="essay-tags-label">Tagged</span><ul class="essay-tags" role="list">${renderTagLinks(post.visibleTags || post.tags)}</ul></footer>` : ''}
 </article>`;
 }
 
